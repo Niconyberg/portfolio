@@ -1,6 +1,7 @@
-# Site Diary
+# niconyberg.com
 
-Nico's personal portfolio — a reverse-chronological "site diary" timeline,
+Nico's personal portfolio: a "Selected work" section with project cards, then
+a reverse-chronological "site diary" timeline,
 built with Next.js (App Router) and deployed on Vercel. No database, no CMS —
 content lives in typed data files in this repo.
 
@@ -11,6 +12,12 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+## Editing the featured projects
+
+The cards at the top come from [`content/projects.ts`](content/projects.ts).
+Order in the array is the order on the page; the first card is shown full
+width. Leave out links you don't have yet rather than adding empty ones.
 
 ## Adding a timeline entry
 
@@ -27,8 +34,8 @@ version:
   title: "What happened",
   body: "Optional longer description. <strong>Bold</strong> and <a href=\"...\">links</a> allowed.",
   media: [
-    { img: "", cap: "caption" },        // "" -> placeholder box until you have a real image
-    { video: "https://youtu.be/..." },  // auto-converted to an embed
+    { img: "/photo.jpg", cap: "caption" },  // items with an empty url are hidden
+    { video: "https://youtu.be/..." },   // auto-converted to an embed
     { link: "https://...", label: "App Store" },
   ],
   metrics: [{ num: "42.2", lbl: "km" }],
@@ -69,3 +76,7 @@ vercel --prod
 ```
 
 No environment variables or database are required.
+
+The live Vercel URL is https://niconyberg.vercel.app. To serve it on
+niconyberg.com, add the domain in the Vercel project (Settings, Domains) and
+set the DNS records Vercel shows at the domain registrar.

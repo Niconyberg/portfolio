@@ -116,19 +116,126 @@ h1 .accent {
   font-weight: 600;
 }
 
-.hero-photo {
-  position: relative;
-  margin-top: 28px;
-  max-width: 440px;
-  aspect-ratio: 1 / 1;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  overflow: hidden;
-  background: #000;
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 26px;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.hero-photo img {
-  object-fit: cover;
+.links a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--orange);
+  padding-bottom: 2px;
+}
+
+.links a:hover {
+  color: var(--orange);
+}
+
+/* ---------------- selected work ---------------- */
+.section-title {
+  font-family: var(--font-plex-mono), monospace;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.timeline-title {
+  margin-top: 56px;
+  margin-bottom: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: rgba(13, 14, 16, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:first-child {
+  grid-column: 1 / -1;
+  border-color: var(--orange);
+}
+
+.card-kind {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.card-title {
+  font-family: var(--font-anton), sans-serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+.card-role {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.card-body {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+
+.card-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.card-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.card-tags li {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  border-radius: 2px;
+  color: var(--ink-soft);
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+footer a {
+  color: inherit;
 }
 
 /* ---------------- filters ---------------- */
