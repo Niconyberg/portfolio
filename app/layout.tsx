@@ -21,9 +21,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nico — Site Diary",
+  title: "Nico Nyberg — Customer Journey Lead and builder",
   description:
-    "It started on construction yards in Finland. Now it's software — apps, servers, databases, AI agents — shipped mostly solo. The whole log, newest first.",
+    "Nico Nyberg: Customer Journey Lead at Rightware, building the Kanzi customer portal. Side projects: MONS Athletics, Selkobudjetti and more.",
 };
 
 export default function RootLayout({

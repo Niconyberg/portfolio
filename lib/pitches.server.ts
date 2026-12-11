@@ -16,10 +16,4 @@ export type Pitch = {
   body: string;
 };
 
-export const PITCHES: Record<string, Pitch> = {
-  x7f3k2: {
-    company: "Shopify",
-    heading: "What I'd build here",
-    body: "Replace this with a short, specific pitch for the recipient before sending the link.",
-  },
-};
+export const PITCHES: Record<string, Pitch> = {};

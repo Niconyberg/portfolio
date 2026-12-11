@@ -10,8 +10,8 @@
  *   body     string            (optional) inline <a href> and <strong> allowed —
  *                               rendered as raw HTML, so only paste your own copy
  *   media    Media[]           (optional) any mix of:
- *     { img: 'url', cap?: 'caption' }     image via next/image; img: '' -> placeholder box
- *     { video: 'youtube-or-vimeo-url' }   auto-converted to an embed; video: '' -> placeholder box
+ *     { img: 'url', cap?: 'caption' }     image via next/image; empty img is hidden
+ *     { video: 'youtube-or-vimeo-url' }   auto-converted to an embed; empty video is hidden
  *     { link: 'url', label?: 'text' }     plain link button
  *   metrics  { num: string; lbl: string }[]   (optional) e.g. { num: '42.2', lbl: 'km' }
  *
@@ -47,6 +47,13 @@ export type Entry = {
 export const entries: Entry[] = [
   {
     year: 2026,
+    date: "November 2026",
+    stream: "side",
+    title: "Open-sourced Selkobudjetti",
+    body: 'An open engine that makes Finland\'s public finances easy to read, built on official open data. MIT-licensed code, CC BY data. <a href="https://niconyberg.github.io/selkobudjetti">Live site</a> · <a href="https://github.com/Niconyberg/selkobudjetti">GitHub</a>.',
+  },
+  {
+    year: 2026,
     date: "May 29, 2026",
     stream: "other",
     title: "1st Marathon rebrands to MONS",
@@ -64,7 +71,12 @@ export const entries: Entry[] = [
     stream: "other",
     title: "1st Marathon — Helsinki City Marathon",
     body: 'Coached by a self-built AI marathon coaching app (iPhone + Apple Watch), developed with <strong>Claude Code</strong>. <strong>Next.js · Supabase · iOS</strong>, built solo, shipped to the App Store. Sedentary to a 4:22 marathon in 8 months — the training method I tested on myself.',
-    media: [{ video: "" }, { link: "", label: "App Store" }],
+    media: [
+      {
+        link: "https://apps.apple.com/app/mons-athletics/id6756827980",
+        label: "MONS on the App Store",
+      },
+    ],
     metrics: [
       { num: "1", lbl: "person team" },
       { num: "4", lbl: "modalities" },
@@ -77,7 +89,6 @@ export const entries: Entry[] = [
     stream: "side",
     title: '"Most Expensive Product" — interactive essay',
     body: "A conceptual art project about consumer culture. Proof that not everything I build is meant to scale — some things are built to <strong>say something</strong>.",
-    media: [{ img: "", cap: "interactive essay" }],
   },
   {
     year: 2025,
@@ -113,7 +124,6 @@ export const entries: Entry[] = [
     stream: "side",
     title: "Co-founded a beard oil brand — Perusmiehen Partaöljy",
     body: 'Built the online store at <a href="https://partaoljy.fi">partaoljy.fi</a>. A crash course in <strong>pricing, distribution, and margins</strong>.',
-    media: [{ img: "", cap: "product / packaging" }],
   },
   {
     year: 2023,
@@ -183,6 +193,5 @@ export const entries: Entry[] = [
     stream: "other",
     title: "First time on a job site — age 11, shovel in hand",
     body: "Long before this page existed as a habit — digging ground on a construction site at eleven years old.",
-    media: [{ img: "", cap: "shovel in hand, age 11" }],
   },
 ];
