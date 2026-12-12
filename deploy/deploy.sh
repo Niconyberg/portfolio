@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Build the static site and copy it to the server.
-# Usage: DEPLOY_HOST=user@server ./deploy/deploy.sh
+# Usage: ./deploy/deploy.sh   (override with DEPLOY_HOST / DEPLOY_PATH)
 set -euo pipefail
 
-: "${DEPLOY_HOST:?Set DEPLOY_HOST, e.g. DEPLOY_HOST=deploy@203.0.113.10}"
-DEPLOY_PATH="${DEPLOY_PATH:-/var/www/niconyberg.com}"
+DEPLOY_HOST="${DEPLOY_HOST:-root@2.29.18.180}"
+DEPLOY_PATH="${DEPLOY_PATH:-/opt/edge/data/www/niconyberg.com}"
 
 cd "$(dirname "$0")/.."
 npm install --no-audit --no-fund

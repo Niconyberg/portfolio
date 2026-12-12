@@ -1,9 +1,14 @@
 # Hosting on the Hetzner server
 
-The site is a folder of static files (`out/` after `npm run build`). The
-server's web server serves that folder at https://niconyberg.com.
+The site is a folder of static files (`out/` after `npm run build`). It runs
+on the same Hetzner server as MONS (2.29.18.180), served by that server's
+Caddy from `/opt/edge/data/www/niconyberg.com` (a folder Caddy already
+shares). The Caddy config is `/opt/edge/Caddyfile`; niconyberg.com was added
+there on 2026-12-12. Web traffic reaches the server only through Cloudflare,
+so the domain's DNS lives in Cloudflare (proxied), with SSL/TLS set to
+"Full (strict)". Caddy gets its certificate automatically, as for MONS.
 
-## One-time setup
+## One-time setup (already done, kept for reference)
 
 1. **DNS** (at the registrar or DNS provider for niconyberg.com):
    - `A` record for `niconyberg.com` -> the server's IPv4 address
@@ -27,8 +32,8 @@ server's web server serves that folder at https://niconyberg.com.
 From your Mac, in this repo:
 
 ```bash
-DEPLOY_HOST=you@your-server ./deploy/deploy.sh
+./deploy/deploy.sh
 ```
 
-It builds the site and copies `out/` to `/var/www/niconyberg.com` with rsync
-over SSH. Set `DEPLOY_PATH` to use another folder.
+It builds the site and copies `out/` to the server with rsync over SSH
+(`root@2.29.18.180`). Set `DEPLOY_HOST` or `DEPLOY_PATH` to override.

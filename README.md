@@ -56,5 +56,5 @@ One-time server setup and the deploy command are in
 [`deploy/README.md`](deploy/README.md). After that, deploying is:
 
 ```bash
-DEPLOY_HOST=<server> ./deploy/deploy.sh
+./deploy/deploy.sh
 ```
