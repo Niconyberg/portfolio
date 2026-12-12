@@ -116,7 +116,7 @@ export const entries: Entry[] = [
     date: "2024",
     stream: "work",
     title: "Elected employee representative in change negotiations",
-    body: "My colleagues asked me to represent them in company-wide change negotiations, and two-thirds of them voted for me. Across the table from management, I helped reduce the planned redundancies by about a fifth.",
+    body: "My colleagues asked me to represent them in company-wide change negotiations, and two-thirds of them voted for me. Across the table from management, I helped reduce the planned redundancies.",
   },
   {
     year: 2023,
