@@ -8,6 +8,8 @@
  *   body     string    one or two sentences; <strong> and <a href> allowed
  *   tags     string[]  (optional) short keywords shown as chips
  *   links    { href: string; label: string }[]   (optional) leave out empty links
+ *   media    { src: string; alt: string }   (optional) screenshot shown big on the
+ *            card; put the file in public/projects/ and use "/projects/<file>"
  *
  * Only paste your own copy into body: it is rendered as raw HTML.
  */
@@ -19,6 +21,7 @@ export type Project = {
   body: string;
   tags?: string[];
   links?: { href: string; label: string }[];
+  media?: { src: string; alt: string };
 };
 
 export const projects: Project[] = [
@@ -57,6 +60,10 @@ export const projects: Project[] = [
       },
       { href: "https://github.com/Niconyberg/selkobudjetti", label: "GitHub" },
     ],
+    media: {
+      src: "/projects/selkobudjetti.jpg",
+      alt: "Selkobudjetti chart of income and corporate taxes by payer group",
+    },
   },
   {
     // TODO(Nico): add a one-line description, the year and the repo/site link.

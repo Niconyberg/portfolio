@@ -3,6 +3,8 @@ import { TimelineSection } from "@/components/TimelineSection";
 import { Ruler } from "@/components/Ruler";
 import { Projects } from "@/components/Projects";
 import { projects } from "@/content/projects";
+import { Motion } from "@/components/Motion";
+import { Cursor } from "@/components/Cursor";
 
 export default function Page() {
   const years = entries.map((e) => e.year);
@@ -11,18 +13,18 @@ export default function Page() {
     <>
       <div className="wrap">
         <header>
-          <div className="kicker">
+          <div className="kicker" data-parallax="0.32">
             Customer Journey Lead at Rightware · Helsinki
           </div>
-          <h1>
+          <h1 data-parallax="0.28">
             Nico
             <br />
             Nyberg
           </h1>
-          <p className="tagline">
+          <p className="tagline" data-parallax="0.18">
             I can&apos;t stop <span className="accent">building.</span>
           </p>
-          <p className="intro">
+          <p className="intro" data-parallax="0.08">
             By day I lead the customer journey for{" "}
             <strong>Kanzi</strong>, Rightware&apos;s automotive HMI software,
             and build the portal our customers use worldwide, including
@@ -40,7 +42,6 @@ export default function Page() {
 
       <div className="wrap">
         <Projects projects={projects} />
-        <h2 className="section-title timeline-title">The whole log</h2>
       </div>
 
       <TimelineSection entries={entries} />
@@ -51,6 +52,8 @@ export default function Page() {
       </footer>
 
       <Ruler years={years} />
+      <Motion />
+      <Cursor />
     </>
   );
 }

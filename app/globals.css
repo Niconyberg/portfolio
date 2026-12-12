@@ -116,7 +116,6 @@ h1 .accent {
 
 .links a {
   text-decoration: none;
-  border-bottom: 1px solid var(--orange);
   padding-bottom: 2px;
 }
 
@@ -145,6 +144,7 @@ h1 .accent {
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-auto-flow: row dense;
   gap: 14px;
 }
 
@@ -595,4 +595,616 @@ footer {
   font-family: var(--font-plex-mono), monospace;
   font-size: 12px;
   color: var(--ink-soft);
+}
+
+/* =====================================================================
+   MOTION AND INTERACTION
+   Everything below is decoration. With prefers-reduced-motion it is
+   switched off (see the global rule at the top and the block at the end),
+   and browsers without scroll-driven animations just show the page still.
+   ===================================================================== */
+
+/* ---------- page transitions: same-site navigations morph, no flash ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- section hand-off: header recedes, sticky label takes over ---------- */
+header {
+  opacity: calc(1 - var(--hero, 0) * 0.75);
+  will-change: opacity;
+}
+
+.section-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 64px;
+  z-index: 20;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: rgba(13, 14, 16, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+  transform: translateY(-100%);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.section-bar.on {
+  transform: none;
+}
+
+.section-bar-name {
+  color: var(--ink);
+}
+
+.section-bar-sep {
+  color: var(--orange);
+}
+
+/* the label is re-mounted on every change (React key), so it plays this
+   once per hand-off: the new section name rises into place */
+.section-bar-label {
+  display: inline-block;
+  animation: label-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes label-in {
+  from {
+    opacity: 0;
+    transform: translateY(70%);
+    filter: blur(3px);
+  }
+}
+
+/* ---------- scroll-linked animations ---------- */
+@supports (animation-timeline: view()) {
+  /* the section title's rule draws across as the section arrives */
+  .section-title {
+    border-top-color: transparent;
+    background: linear-gradient(var(--orange), var(--orange)) top left / 0% 1px no-repeat,
+      linear-gradient(var(--line), var(--line)) top left / 100% 1px no-repeat;
+    animation: rule-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 45%;
+  }
+
+  @keyframes rule-draw {
+    to {
+      background-size: 100% 1px, 100% 1px;
+    }
+  }
+
+  /* cards tilt up out of the page, each a beat after the previous one */
+  .cards {
+    perspective: 1200px;
+  }
+
+  .card {
+    animation: card-rise linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i, 0) * 4%) entry calc(75% + var(--i, 0) * 4%);
+    transform-origin: 50% 100%;
+  }
+
+  @keyframes card-rise {
+    from {
+      opacity: 0;
+      transform: rotateX(14deg) translateY(40px) scale(0.97);
+    }
+  }
+
+  /* the timeline spine fills with orange as you read down it */
+  .timeline {
+    view-timeline: --log block;
+  }
+
+  .timeline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--orange);
+    transform-origin: top;
+    animation: spine-fill linear both;
+    animation-timeline: --log;
+    animation-range: contain 0% contain 100%;
+  }
+
+  @keyframes spine-fill {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  /* year marks: the tick shoots out from the spine, the number settles */
+  .year {
+    animation: year-in linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 35%;
+  }
+
+  .year::before {
+    transform-origin: left center;
+    animation: tick-out linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 35%;
+  }
+
+  @keyframes year-in {
+    from {
+      opacity: 0.15;
+      letter-spacing: 0.3em;
+    }
+  }
+
+  @keyframes tick-out {
+    from {
+      transform: translateY(-50%) scaleX(0);
+    }
+    to {
+      transform: translateY(-50%) scaleX(1);
+    }
+  }
+
+  /* entries slide off the spine rather than fading up; the dot pops on */
+  .entry {
+    animation: entry-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+
+  .entry::before {
+    animation: dot-on linear both;
+    animation-timeline: view();
+    animation-range: entry 30% entry 70%;
+  }
+
+  @keyframes entry-in {
+    from {
+      opacity: 0;
+      transform: translateX(-18px);
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 -10% 0 0);
+    }
+  }
+
+  @keyframes dot-on {
+    from {
+      transform: scale(0);
+    }
+    70% {
+      transform: scale(1.6);
+    }
+  }
+
+  /* showcase images drift inside their frame: depth without moving text */
+  .showcase img,
+  .m-img img {
+    animation: drift linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+
+  @keyframes drift {
+    from {
+      transform: scale(1.12) translateY(-4%);
+    }
+    to {
+      transform: scale(1.12) translateY(4%);
+    }
+  }
+}
+
+/* ---------- media showcase ---------- */
+.card.has-media {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+@media (max-width: 720px) {
+  .card.has-media {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.showcase {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 240px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #000;
+  cursor: zoom-in;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  transition: border-color 0.25s, box-shadow 0.35s;
+}
+
+.showcase img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transform: scale(1.04);
+  transition: filter 0.4s;
+}
+
+.showcase-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: rgba(13, 14, 16, 0.8);
+  border: 1px solid var(--line);
+  padding: 4px 9px;
+  border-radius: 2px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.showcase:hover,
+.showcase:focus-visible {
+  border-color: var(--orange);
+  box-shadow: 0 40px 80px -30px rgba(255, 77, 0, 0.25);
+}
+
+.showcase:hover .showcase-hint,
+.showcase:focus-visible .showcase-hint {
+  opacity: 1;
+  transform: none;
+}
+
+.showcase:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.lightbox {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+  border: 0;
+  padding: 4vh 4vw;
+  background: rgba(8, 9, 10, 0.94);
+  display: none;
+  place-items: center;
+  cursor: zoom-out;
+}
+
+.lightbox[open] {
+  display: grid;
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 88dvh;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 24px;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- cursor ---------- */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.cursor.visible {
+  opacity: 1;
+}
+
+.cursor::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(236, 235, 230, 0.55);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    height 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.3s,
+    border-color 0.3s, border-radius 0.3s;
+}
+
+.cursor-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bg);
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.3s;
+  white-space: nowrap;
+}
+
+.cursor[data-kind="link"]::before {
+  width: 54px;
+  height: 54px;
+  background: var(--orange);
+  border-color: var(--orange);
+  mix-blend-mode: normal;
+  opacity: 0.92;
+}
+
+.cursor[data-kind="media"]::before {
+  width: 78px;
+  height: 78px;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.cursor[data-kind="link"] .cursor-label,
+.cursor[data-kind="media"] .cursor-label {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.cursor[data-kind="card"]::before {
+  width: 10px;
+  height: 10px;
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.cursor.pressed::before {
+  width: 18px;
+  height: 18px;
+}
+
+.cursor[data-kind="link"].pressed::before,
+.cursor[data-kind="media"].pressed::before {
+  width: 42px;
+  height: 42px;
+}
+
+/* links are big orange targets under the ring, so keep their own hover subtle */
+.has-cursor .showcase {
+  cursor: none;
+}
+
+.has-cursor .showcase-hint {
+  display: none;
+}
+
+/* ---------- micro-interactions ---------- */
+
+/* cards: lift, and a spotlight that follows the pointer */
+.card {
+  position: relative;
+  isolation: isolate;
+  transition: border-color 0.3s, translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(255, 77, 0, 0.09),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+
+.card:hover {
+  translate: 0 -3px;
+  border-color: #3a3c41;
+  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.9);
+}
+
+.card:first-child:hover {
+  border-color: var(--orange);
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+.card-title {
+  transition: color 0.25s;
+}
+
+.card:hover .card-title {
+  color: #fff;
+}
+
+.card-tags li {
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.card-tags li:hover {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+/* link buttons: arrow nudges out, button presses in */
+.m-link {
+  transition: border-color 0.2s, background 0.2s, scale 0.12s;
+}
+
+.m-link .arw {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.m-link:hover {
+  background: rgba(255, 77, 0, 0.06);
+}
+
+.m-link:hover .arw {
+  transform: translate(2px, -2px);
+}
+
+.m-link:active {
+  scale: 0.97;
+}
+
+.m-link:focus-visible,
+.links a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* header links: underline wipes in from the left */
+.links a {
+  border-bottom: 0;
+  background: linear-gradient(var(--orange), var(--orange)) left bottom / 100% 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) left bottom / 0% 1px no-repeat;
+  transition: color 0.2s, background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.links a:hover {
+  color: var(--ink);
+  background-size: 100% 1px, 100% 1px;
+}
+
+/* filter chips: press, and an active state that fills in */
+.chip {
+  transition: opacity 0.2s, border-color 0.2s, background 0.25s, scale 0.12s,
+    color 0.2s;
+}
+
+.chip:active {
+  scale: 0.95;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--ink-soft);
+  background: rgba(236, 235, 230, 0.06);
+}
+
+.chip .dot {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.chip:hover .dot,
+.chip[aria-pressed="true"] .dot {
+  transform: scale(1.35);
+}
+
+/* timeline entries: the dot answers when you read an entry */
+.entry::before {
+  transition: box-shadow 0.25s;
+}
+
+.entry:hover::before {
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--stream, var(--ink-soft));
+}
+
+.e-body a {
+  transition: text-decoration-color 0.2s;
+}
+
+/* ruler ticks grow on hover */
+.ruler a {
+  transition: color 0.2s;
+}
+
+/* ---------- reduced motion: keep everything still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  header {
+    opacity: 1;
+  }
+  .section-title,
+  .card,
+  .timeline::after,
+  .year,
+  .year::before,
+  .entry,
+  .entry::before,
+  .showcase img,
+  .m-img img,
+  .section-bar-label {
+    animation: none !important;
+  }
+  .timeline::after {
+    display: none;
+  }
+  .card:hover {
+    translate: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

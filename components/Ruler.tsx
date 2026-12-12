@@ -41,7 +41,7 @@ export function Ruler({ years }: { years: number[] }) {
       return [...document.querySelectorAll<HTMLElement>(".year")].map(
         (el) => ({
           year: parseInt(el.textContent || "0", 10),
-          top: el.offsetTop,
+          top: el.getBoundingClientRect().top + window.scrollY,
         })
       );
     }
