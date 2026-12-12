@@ -34,23 +34,10 @@ html {
 
 body {
   background: var(--bg);
-  background-image: linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: -1px -1px;
   color: var(--ink);
   font-family: var(--font-archivo), sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(13, 14, 16, 0.75) 100%);
-  z-index: 0;
 }
 
 .wrap {
@@ -499,40 +486,6 @@ footer a {
   font-size: 11px;
   color: var(--ink-soft);
   margin-top: 3px;
-}
-
-/* ---------------- pitch block ---------------- */
-.pitch {
-  position: relative;
-  margin: 0 0 8px;
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--orange);
-  border-radius: 2px;
-  background: rgba(255, 77, 0, 0.03);
-}
-
-.pitch-kicker {
-  font-family: var(--font-plex-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--orange);
-  margin-bottom: 10px;
-}
-
-.pitch-heading {
-  font-family: var(--font-archivo), sans-serif;
-  font-weight: 600;
-  font-size: 18px;
-  margin-bottom: 8px;
-  color: var(--ink);
-}
-
-.pitch-body {
-  font-size: 15px;
-  color: var(--ink-soft);
-  max-width: 60ch;
 }
 
 /* ---------------- tape-measure ruler ---------------- */

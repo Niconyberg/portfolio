@@ -1,18 +1,10 @@
-import { PITCHES } from "@/lib/pitches.server";
 import { entries } from "@/content/entries";
 import { TimelineSection } from "@/components/TimelineSection";
 import { Ruler } from "@/components/Ruler";
-import { PitchBlock } from "@/components/PitchBlock";
 import { Projects } from "@/components/Projects";
 import { projects } from "@/content/projects";
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ to?: string }>;
-}) {
-  const { to } = await searchParams;
-  const pitch = to ? PITCHES[to] ?? null : null;
+export default function Page() {
   const years = entries.map((e) => e.year);
 
   return (
@@ -44,8 +36,6 @@ export default async function Page({
             <a href="#timeline">Full timeline ↓</a>
           </nav>
         </header>
-
-        {pitch && <PitchBlock pitch={pitch} />}
       </div>
 
       <div className="wrap">
