@@ -112,6 +112,13 @@ export const entries: Entry[] = [
     body: "Leading two product squads in agile software development. Line management of roughly 20 developers across Finland, Germany, Poland and the USA. Own R&D project management practices; passed ISO and ASPICE audits.",
   },
   {
+    year: 2024,
+    date: "2024",
+    stream: "work",
+    title: "Elected employee representative in change negotiations",
+    body: "My colleagues asked me to represent them in company-wide change negotiations, and two-thirds of them voted for me. Across the table from management, I helped reduce the planned redundancies by about a fifth.",
+  },
+  {
     year: 2023,
     date: "2023",
     stream: "work",
