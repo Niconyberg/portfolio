@@ -101,8 +101,8 @@ export const entries: Entry[] = [
     year: 2025,
     date: "January 2025",
     stream: "side",
-    title: "Shipped my first AI product — Sicsty's news summarizer",
-    body: 'A Chrome extension under the Sicsty name: right-click a link on a news site, send the article to an AI, and get a summary in a modal — no need to open the page. Built with ChatGPT, the OpenAI API, and a Render.com backend; Google OAuth login, Stripe payments. Started building December 2024, published January 5, 2025.',
+    title: "Shipped my first AI product — the Sicsty news summarizer",
+    body: 'A separate project under the Sicsty name, with the same aim as the publishing platform: a better-informed society. A Chrome extension: right-click a link on a news site, send the article to an AI, and get a summary in a modal — no need to open the page. Built with ChatGPT, the OpenAI API, and a Render.com backend; Google OAuth login, Stripe payments. Started building December 2024, published January 5, 2025.',
   },
   {
     year: 2024,
