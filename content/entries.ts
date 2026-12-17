@@ -101,8 +101,8 @@ export const entries: Entry[] = [
     year: 2025,
     date: "January 2025",
     stream: "side",
-    title: "Shipped my first AI-developed product — a Chrome extension",
-    body: 'Right-click a link on a news site, send the article to an AI, and get a summary in a modal — no need to open the page. Built with ChatGPT, the OpenAI API, and a Render.com backend; Google OAuth login, Stripe payments. Started building December 2024, published January 5, 2025.',
+    title: "Shipped my first AI product — Sicsty's news summarizer",
+    body: 'A Chrome extension under the Sicsty name: right-click a link on a news site, send the article to an AI, and get a summary in a modal — no need to open the page. Built with ChatGPT, the OpenAI API, and a Render.com backend; Google OAuth login, Stripe payments. Started building December 2024, published January 5, 2025.',
   },
   {
     year: 2024,
@@ -152,7 +152,7 @@ export const entries: Entry[] = [
     date: "2020",
     stream: "side",
     title: "Founded Sicsty — a platform for independent journalists",
-    body: "A no-code platform with a pay-per-read model and 90% payouts to writers. Integrated third-party services via APIs and webhooks. Attracted ~70 pilot journalists but never found the traction needed for a user-generated-content business. Shut down in 2024.",
+    body: "A self-publishing platform built without code on <strong>Bubble.io</strong>, with a pay-per-read model and 90% payouts to writers. About 70 journalists signed up, but it never found the traction a user-generated-content business needs. Shut down in 2024.",
   },
   {
     year: 2018,
