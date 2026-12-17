@@ -1318,3 +1318,37 @@ header {
     animation: none !important;
   }
 }
+
+
+/* ---------- self-hosted clips: framed like the main event ---------- */
+.m-clip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.m-clip video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  transition: border-color 0.25s, box-shadow 0.35s;
+}
+
+.m-clip:hover video {
+  border-color: var(--orange);
+  box-shadow: 0 40px 80px -30px rgba(255, 77, 0, 0.22);
+}
+
+/* on a full-screen step, let the clip break out wider than the text */
+@media (min-width: 900px) {
+  .step .m-clip {
+    width: min(820px, calc(50vw + 180px));
+  }
+}

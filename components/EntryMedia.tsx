@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Media } from "@/content/entries";
 import { embedUrl } from "@/lib/embed";
+import { InlineVideo } from "@/components/InlineVideo";
 
 /** Items with an empty url are skipped, so drafts never show on the live site. */
 export function EntryMedia({ media }: { media: Media[] }) {
@@ -25,6 +26,19 @@ export function EntryMedia({ media }: { media: Media[] }) {
               </figure>
               {m.cap && <div className="m-cap">{m.cap}</div>}
             </div>
+          );
+        }
+
+        if ("video" in m && /\.(mp4|webm|mov)$/i.test(m.video)) {
+          return (
+            <figure key={i} className="m-clip" data-cursor="media">
+              <InlineVideo
+                src={m.video}
+                poster={m.poster}
+                label={m.cap || "Video"}
+              />
+              {m.cap && <figcaption className="m-cap">{m.cap}</figcaption>}
+            </figure>
           );
         }
 

@@ -12,6 +12,8 @@
  *   media    Media[]           (optional) any mix of:
  *     { img: 'url', cap?: 'caption' }     image via next/image; empty img is hidden
  *     { video: 'youtube-or-vimeo-url' }   auto-converted to an embed; empty video is hidden
+ *     { video: '/media/clip.mp4', poster?: '/media/clip.jpg', cap?: '…' }
+ *                                         self-hosted silent clip, plays while on screen
  *     { link: 'url', label?: 'text' }     plain link button
  *   metrics  { num: string; lbl: string }[]   (optional) e.g. { num: '42.2', lbl: 'km' }
  *
@@ -30,7 +32,7 @@ export type Stream = keyof typeof STREAMS;
 
 export type Media =
   | { img: string; cap?: string }
-  | { video: string }
+  | { video: string; poster?: string; cap?: string }
   | { link: string; label?: string };
 
 export type Entry = {
@@ -153,6 +155,13 @@ export const entries: Entry[] = [
     stream: "side",
     title: "Founded Sicsty — a platform for independent journalists",
     body: "A self-publishing platform built without code on <strong>Bubble.io</strong>, with a pay-per-read model and 90% payouts to writers. About 70 journalists signed up, but it never found the traction a user-generated-content business needs. Shut down in 2024.",
+    media: [
+      {
+        video: "/media/sicsty-promo.mp4",
+        poster: "/media/sicsty-promo.jpg",
+        cap: "Sicsty promo film, 2023",
+      },
+    ],
   },
   {
     year: 2018,
