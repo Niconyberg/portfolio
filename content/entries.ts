@@ -132,7 +132,7 @@ export const entries: Entry[] = [
     date: "2023",
     stream: "side",
     title: "Co-founded a beard oil brand — Perusmiehen Partaöljy",
-    body: 'Built the online store at <a href="https://partaoljy.fi">partaoljy.fi</a>. A crash course in <strong>pricing, distribution, and margins</strong>.',
+    body: 'Built the online store. A crash course in <strong>pricing, distribution, and margins</strong>.',
   },
   {
     year: 2023,
