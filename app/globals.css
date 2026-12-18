@@ -488,6 +488,49 @@ ol {
   overflow-y: auto;
 }
 
+.log-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.log-many .log-body {
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.log-many .log-entry {
+  padding: clamp(14px, 2.4vh, 24px) 0;
+  gap: 8px;
+  border-top: var(--rule);
+}
+
+.log-many .log-entry:first-child {
+  border-top: 0;
+  margin-top: auto;
+}
+
+.log-many .log-entry:last-child {
+  margin-bottom: auto;
+}
+
+.log.log-many h3 {
+  font-size: clamp(20px, min(1.9vw, 3.4vh), 30px);
+}
+
+.log.log-many .log-text {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.log-many .m-clip video {
+  max-height: 30vh;
+}
+
+.log-many .m-num {
+  font-size: 24px;
+}
+
 .log-meta {
   display: flex;
   gap: 16px;
@@ -701,5 +744,15 @@ ol {
 
   .log-body {
     padding: 32px var(--pad) 48px;
+  }
+}
+
+@media (min-width: 900px) {
+  .log-many .m-link {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .log-many .metric {
+    padding: 6px 12px;
   }
 }

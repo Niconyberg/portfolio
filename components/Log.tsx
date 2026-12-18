@@ -1,53 +1,62 @@
 import type { Entry } from "@/content/entries";
 import { EntryMedia } from "@/components/EntryMedia";
 
-/** The whole log: one full-screen slide per entry, newest first. */
+/** The whole log: one full-screen slide per year, newest first. */
 export function Log({ entries }: { entries: Entry[] }) {
+  const years: { year: number; items: Entry[] }[] = [];
+  for (const e of entries) {
+    const last = years[years.length - 1];
+    if (last && last.year === e.year) last.items.push(e);
+    else years.push({ year: e.year, items: [e] });
+  }
 
   return (
     <div id="log">
-      {entries.map((e, i) => (
+      {years.map(({ year, items }) => (
         <section
-          key={i}
-          className={`slide log${e.note ? " log-note" : ""}`}
-          aria-label={`${e.date}: ${e.title}`}
+          key={year}
+          className={`slide log${items.length > 1 ? " log-many" : ""}`}
+          aria-label={String(year)}
         >
           <div className="log-year">
             <span className="year" data-reveal aria-hidden="true">
-              {e.year}
+              {year}
             </span>
           </div>
-          <article className="log-body">
-            {e.date !== String(e.year) && (
-              <div className="log-meta" data-reveal>{e.date}</div>
-            )}
-            <h3 data-reveal style={{ ["--i" as string]: 1 }}>
-              {e.title}
-            </h3>
-            {e.body && (
-              <div
-                className="log-text"
+          <div className="log-body">
+            {items.map((e, i) => (
+              <article
+                key={i}
+                className={`log-entry${e.note ? " log-note" : ""}`}
                 data-reveal
-                style={{ ["--i" as string]: 2 }}
-                dangerouslySetInnerHTML={{ __html: e.body }}
-              />
-            )}
-            {e.media && e.media.length > 0 && (
-              <div data-reveal style={{ ["--i" as string]: 3 }}>
-                <EntryMedia media={e.media} />
-              </div>
-            )}
-            {e.metrics && e.metrics.length > 0 && (
-              <div className="metrics" data-reveal style={{ ["--i" as string]: 4 }}>
-                {e.metrics.map((m, j) => (
-                  <div className="metric" key={j}>
-                    <div className="m-num">{m.num}</div>
-                    <div className="m-lbl">{m.lbl}</div>
+                style={{ ["--i" as string]: i + 1 }}
+              >
+                {e.date !== String(e.year) && (
+                  <div className="log-meta">{e.date}</div>
+                )}
+                <h3>{e.title}</h3>
+                {e.body && (
+                  <div
+                    className="log-text"
+                    dangerouslySetInnerHTML={{ __html: e.body }}
+                  />
+                )}
+                {e.media && e.media.length > 0 && (
+                  <EntryMedia media={e.media} />
+                )}
+                {e.metrics && e.metrics.length > 0 && (
+                  <div className="metrics">
+                    {e.metrics.map((m, j) => (
+                      <div className="metric" key={j}>
+                        <div className="m-num">{m.num}</div>
+                        <div className="m-lbl">{m.lbl}</div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            )}
-          </article>
+                )}
+              </article>
+            ))}
+          </div>
         </section>
       ))}
     </div>

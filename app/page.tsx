@@ -5,8 +5,8 @@ import { builds } from "@/content/builds";
 import { Log } from "@/components/Log";
 import { Slides } from "@/components/Slides";
 
-/** Where "Work with me" goes (email or LinkedIn). Empty hides the buttons. */
-const CONTACT = "";
+/** Where "Work with me" goes (email or LinkedIn). Empty hides the buttons. Forwards to Nico via Cloudflare Email Routing. */
+const CONTACT = "mailto:hello@niconyberg.com";
 
 /** Photos are optional at build time: drop them in public/media to show them. */
 function photo(name: string) {
