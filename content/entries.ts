@@ -10,8 +10,10 @@
  *   body     string            (optional) inline <a href> and <strong> allowed —
  *                               rendered as raw HTML, so only paste your own copy
  *   media    Media[]           (optional) any mix of:
- *     { img: 'url', cap?: 'caption' }     image via next/image; img: '' -> placeholder box
- *     { video: 'youtube-or-vimeo-url' }   auto-converted to an embed; video: '' -> placeholder box
+ *     { img: 'url', cap?: 'caption' }     image via next/image; empty img is hidden
+ *     { video: 'youtube-or-vimeo-url' }   auto-converted to an embed; empty video is hidden
+ *     { video: '/media/clip.mp4', poster?: '/media/clip.jpg', cap?: '…' }
+ *                                         self-hosted silent clip, plays while on screen
  *     { link: 'url', label?: 'text' }     plain link button
  *   metrics  { num: string; lbl: string }[]   (optional) e.g. { num: '42.2', lbl: 'km' }
  *
@@ -30,7 +32,7 @@ export type Stream = keyof typeof STREAMS;
 
 export type Media =
   | { img: string; cap?: string }
-  | { video: string }
+  | { video: string; poster?: string; cap?: string }
   | { link: string; label?: string };
 
 export type Entry = {
@@ -45,6 +47,13 @@ export type Entry = {
 };
 
 export const entries: Entry[] = [
+  {
+    year: 2026,
+    date: "November 2026",
+    stream: "side",
+    title: "Open-sourced Selkobudjetti",
+    body: 'An open engine that makes Finland\'s public finances easy to read, built on official open data. MIT-licensed code, CC BY data. <a href="https://niconyberg.github.io/selkobudjetti">Live site</a> · <a href="https://github.com/Niconyberg/selkobudjetti">GitHub</a>.',
+  },
   {
     year: 2026,
     date: "May 29, 2026",
@@ -64,7 +73,12 @@ export const entries: Entry[] = [
     stream: "other",
     title: "1st Marathon — Helsinki City Marathon",
     body: 'Coached by a self-built AI marathon coaching app (iPhone + Apple Watch), developed with <strong>Claude Code</strong>. <strong>Next.js · Supabase · iOS</strong>, built solo, shipped to the App Store. Sedentary to a 4:22 marathon in 8 months — the training method I tested on myself.',
-    media: [{ video: "" }, { link: "", label: "App Store" }],
+    media: [
+      {
+        link: "https://apps.apple.com/app/mons-athletics/id6756827980",
+        label: "MONS on the App Store",
+      },
+    ],
     metrics: [
       { num: "1", lbl: "person team" },
       { num: "4", lbl: "modalities" },
@@ -77,7 +91,6 @@ export const entries: Entry[] = [
     stream: "side",
     title: '"Most Expensive Product" — interactive essay',
     body: "A conceptual art project about consumer culture. Proof that not everything I build is meant to scale — some things are built to <strong>say something</strong>.",
-    media: [{ img: "", cap: "interactive essay" }],
   },
   {
     year: 2025,
@@ -90,8 +103,8 @@ export const entries: Entry[] = [
     year: 2025,
     date: "January 2025",
     stream: "side",
-    title: "Shipped my first AI-developed product — a Chrome extension",
-    body: 'Right-click a link on a news site, send the article to an AI, and get a summary in a modal — no need to open the page. Built with ChatGPT, the OpenAI API, and a Render.com backend; Google OAuth login, Stripe payments. Started building December 2024, published January 5, 2025.',
+    title: "Shipped my first AI product — the Sicsty news summarizer",
+    body: 'A separate project under the Sicsty name, with the same aim as the publishing platform: a better-informed society. A Chrome extension: right-click a link on a news site, send the article to an AI, and get a summary in a modal — no need to open the page. Built with ChatGPT, the OpenAI API, and a Render.com backend; Google OAuth login, Stripe payments. Started building December 2024, published January 5, 2025.',
   },
   {
     year: 2024,
@@ -99,6 +112,13 @@ export const entries: Entry[] = [
     stream: "work",
     title: "Promoted to Agile Manager at Rightware",
     body: "Leading two product squads in agile software development. Line management of roughly 20 developers across Finland, Germany, Poland and the USA. Own R&D project management practices; passed ISO and ASPICE audits.",
+  },
+  {
+    year: 2024,
+    date: "2024",
+    stream: "work",
+    title: "Elected employee representative in change negotiations",
+    body: "My colleagues asked me to represent them in company-wide change negotiations, and two-thirds of them voted for me. Across the table from management, I helped reduce the planned redundancies by about a fifth.",
   },
   {
     year: 2023,
@@ -112,8 +132,7 @@ export const entries: Entry[] = [
     date: "2023",
     stream: "side",
     title: "Co-founded a beard oil brand — Perusmiehen Partaöljy",
-    body: 'Built the online store at <a href="https://partaoljy.fi">partaoljy.fi</a>. A crash course in <strong>pricing, distribution, and margins</strong>.',
-    media: [{ img: "", cap: "product / packaging" }],
+    body: 'Built the online store. A crash course in <strong>pricing, distribution, and margins</strong>.',
   },
   {
     year: 2023,
@@ -135,7 +154,14 @@ export const entries: Entry[] = [
     date: "2020",
     stream: "side",
     title: "Founded Sicsty — a platform for independent journalists",
-    body: "A no-code platform with a pay-per-read model and 90% payouts to writers. Integrated third-party services via APIs and webhooks. Attracted ~70 pilot journalists but never found the traction needed for a user-generated-content business. Shut down in 2024.",
+    body: "A self-publishing platform built without code on <strong>Bubble.io</strong>, with a pay-per-read model and 90% payouts to writers. About 70 journalists signed up, but it never found the traction a user-generated-content business needs. Shut down in 2024.",
+    media: [
+      {
+        video: "/media/sicsty-promo.mp4",
+        poster: "/media/sicsty-promo.jpg",
+        cap: "Sicsty promo film, 2023",
+      },
+    ],
   },
   {
     year: 2018,
@@ -183,6 +209,5 @@ export const entries: Entry[] = [
     stream: "other",
     title: "First time on a job site — age 11, shovel in hand",
     body: "Long before this page existed as a habit — digging ground on a construction site at eleven years old.",
-    media: [{ img: "", cap: "shovel in hand, age 11" }],
   },
 ];
