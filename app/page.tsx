@@ -5,8 +5,8 @@ import { builds } from "@/content/builds";
 import { Log } from "@/components/Log";
 import { Slides } from "@/components/Slides";
 
-/** Where "Work with me" goes. TODO: confirm with Nico (email or LinkedIn). */
-const CONTACT = "mailto:hello@niconyberg.com";
+/** Where "Work with me" goes (email or LinkedIn). Empty hides the buttons. */
+const CONTACT = "";
 
 /** Photos are optional at build time: drop them in public/media to show them. */
 function photo(name: string) {
@@ -32,9 +32,11 @@ export default function Page() {
             <a href="#what">What I do</a>
             <a href="#log">Log</a>
             <a href="https://github.com/Niconyberg">GitHub</a>
-            <a className="btn" href={CONTACT}>
-              Work with me
-            </a>
+            {CONTACT && (
+              <a className="btn" href={CONTACT}>
+                Work with me
+              </a>
+            )}
           </div>
         </nav>
         <figure className="photo photo-then" data-reveal style={{ ["--i" as string]: 0 }}>
@@ -148,12 +150,14 @@ export default function Page() {
             <p className="proof">E.g. MONS: the coach plans every day, you just train</p>
           </div>
         </div>
-        <div className="cta">
-          <span>Got something that needs building?</span>
-          <a className="btn" href={CONTACT}>
-            Work with me →
-          </a>
-        </div>
+        {CONTACT && (
+          <div className="cta">
+            <span>Got something that needs building?</span>
+            <a className="btn" href={CONTACT}>
+              Work with me →
+            </a>
+          </div>
+        )}
       </section>
 
       {/* 04 — The log, one entry per slide */}
