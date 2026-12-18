@@ -87,8 +87,6 @@ ol {
 .proof,
 .band,
 .log-meta,
-.chip,
-.loop,
 .foot {
   font-family: var(--mono);
   font-size: 13px;
@@ -336,22 +334,6 @@ ol {
   line-height: 1.55;
   color: var(--muted);
   max-width: 34em;
-}
-
-.loop {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.chip {
-  padding: 6px 8px;
-  border: var(--rule);
-}
-
-.chip-yellow {
-  background: var(--yellow);
-  border-color: var(--yellow);
 }
 
 .build-list {

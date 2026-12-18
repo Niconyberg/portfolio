@@ -88,11 +88,6 @@ export default function Page() {
             around it. AI is the multiplier: I push each new model until it
             breaks, pull back to where I can control it, then push again.
           </p>
-          <div className="loop" aria-label="Push, break, control, repeat" data-reveal style={{ ["--i" as string]: 3 }}>
-            <span className="chip chip-yellow">Push</span>→
-            <span className="chip">Break</span>→
-            <span className="chip">Control</span>→ ↺
-          </div>
         </div>
         <ol className="build-list">
           {shown.map((b, i) => {
