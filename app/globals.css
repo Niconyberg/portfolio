@@ -82,7 +82,6 @@ ol {
 .kicker,
 .tag,
 .nav,
-.build-label,
 .num,
 .proof,
 .band,
@@ -140,17 +139,6 @@ ol {
   clip-path: inset(0 0 0 0);
 }
 
-/* Progress bars on the builds list grow in. */
-.js .build .bar {
-  width: 0;
-  transition: width 0.9s var(--ease);
-  transition-delay: calc(var(--i, 0) * 70ms + 300ms);
-}
-
-.js .is-in .build .bar {
-  width: var(--bar);
-}
-
 /* Giant log year slides up from below its block. */
 .js .log .year[data-reveal] {
   transform: translateY(40%);
@@ -165,15 +153,11 @@ ol {
     scroll-behavior: auto;
   }
   .js [data-reveal],
-  .js .photo[data-reveal],
-  .js .build .bar {
+  .js .photo[data-reveal] {
     opacity: 1;
     transform: none;
     clip-path: none;
     transition: none;
-  }
-  .js .build .bar {
-    width: var(--bar);
   }
 }
 
@@ -347,9 +331,7 @@ ol {
   flex: 1 1 0;
   min-height: 0;
   padding: 10px var(--pad);
-  display: grid;
-  grid-template-columns: 130px minmax(0, 1fr);
-  column-gap: 20px;
+  display: flex;
   align-items: center;
   border-bottom: var(--rule);
 }
@@ -357,14 +339,6 @@ ol {
 .build:last-child {
   flex-grow: 1.4;
   border-bottom: 0;
-}
-
-.bar {
-  display: block;
-  height: 6px;
-  width: var(--bar);
-  margin-top: 8px;
-  background: var(--yellow);
 }
 
 .build h3 {
@@ -699,8 +673,6 @@ ol {
   .build {
     flex: none;
     padding: 16px var(--pad);
-    grid-template-columns: 1fr;
-    row-gap: 8px;
   }
 
   .what-cols {

@@ -92,7 +92,6 @@ export default function Page() {
         <ol className="build-list">
           {shown.map((b, i) => {
             const last = i === shown.length - 1;
-            const label = `${String(i + 1).padStart(2, "0")} · ${b.label}`;
             return (
               <li
                 key={b.title}
@@ -100,13 +99,8 @@ export default function Page() {
                 data-reveal
                 style={{
                   ["--i" as string]: i + 1,
-                  ["--bar" as string]: `${Math.round(((i + 1) / shown.length) * 92 + 6)}%`,
                 }}
               >
-                <span className="build-label">
-                  {label}
-                  <span className="bar" aria-hidden="true" />
-                </span>
                 <div>
                   <h3 className={last ? "big" : undefined}>{b.title}</h3>
                   <p dangerouslySetInnerHTML={{ __html: b.text }} />
