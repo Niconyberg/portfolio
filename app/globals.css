@@ -377,9 +377,7 @@ ol {
 }
 
 .band {
-  display: flex;
-  justify-content: space-between;
-  padding: 14px var(--pad);
+  height: 16px;
   background: var(--ink);
   color: var(--yellow);
 }

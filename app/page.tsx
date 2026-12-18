@@ -77,9 +77,6 @@ export default function Page() {
       {/* 02 — Selected builds */}
       <section className="slide builds" id="builds" aria-labelledby="builds-h">
         <div className="builds-intro">
-          <span className="kicker" data-reveal>
-            02 / 04 — Selected builds
-          </span>
           <h2 id="builds-h" data-reveal style={{ ["--i" as string]: 1 }}>
             If I can imagine it, I can build it.
           </h2>
@@ -113,21 +110,14 @@ export default function Page() {
 
       {/* 03 — What I do */}
       <section className="slide what" id="what" aria-labelledby="what-h">
-        <div className="band">
-          <span>03 / 04 — What I do</span>
-          <span aria-hidden="true">■ ■ ■</span>
-        </div>
+        <div className="band" aria-hidden="true" />
         <div className="what-head">
-          <span className="kicker" data-reveal>
-            UX builder, not UX designer
-          </span>
           <h2 id="what-h" data-reveal style={{ ["--i" as string]: 1 }}>
             I don&apos;t hand over mockups. I hand over the working thing.
           </h2>
         </div>
         <div className="what-cols">
           <div className="col" data-reveal style={{ ["--i" as string]: 2 }}>
-            <span className="num">01</span>
             <h3>The journey</h3>
             <p>
               How people find you, sign up, buy and get help. Mapped end to
@@ -139,7 +129,6 @@ export default function Page() {
             </p>
           </div>
           <div className="col" data-reveal style={{ ["--i" as string]: 3 }}>
-            <span className="num">02</span>
             <h3>The details</h3>
             <p>
               The small decisions that decide whether something is easy to
@@ -151,7 +140,6 @@ export default function Page() {
             </p>
           </div>
           <div className="col col-yellow" data-reveal style={{ ["--i" as string]: 4 }}>
-            <span className="num">03</span>
             <h3>The hidden layer</h3>
             <p>
               AI and automation that the people using it never see. The
@@ -170,11 +158,6 @@ export default function Page() {
 
       {/* 04 — The log, one entry per slide */}
       <Log entries={entries} />
-
-      <footer className="foot">
-        <span>Start of log · shovel in hand, 2001</span>
-        <a href="#top">Back to top ↑</a>
-      </footer>
 
       <Slides />
     </main>
