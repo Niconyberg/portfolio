@@ -36,9 +36,8 @@ export function Builds({ builds }: { builds: Build[] }) {
           </div>
         )}
         <p className="lead" data-reveal style={{ ["--i" as string]: 3 }}>
-          I go deep on whatever catches my curiosity and build the experience
-          around it. AI is the multiplier: I push each new model until it
-          breaks, pull back to where I can control it, then push again.
+          I&apos;ve used the same three steps to build everything from beard oil
+          to a triathlon coach to a customer portal running in China.
         </p>
       </div>
       <ol className="build-list">
