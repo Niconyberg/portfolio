@@ -102,7 +102,7 @@ export default function Page() {
             </p>
           </div>
           <div className="col" data-reveal style={{ ["--i" as string]: 4 }}>
-            <h3>It gets better until it&apos;s right</h3>
+            <h3>Step by step, I refine it until it&apos;s great</h3>
             <p>
               Small improvements, one after another.
             </p>
