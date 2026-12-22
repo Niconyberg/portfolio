@@ -15,7 +15,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nico Nyberg — I turn vague problems into concrete solutions",
+  title: "Nico Nyberg — I build concrete solutions from vague problems",
   description:
     "Nico Nyberg is a UX builder: customer journeys, products and the systems behind them, built with AI. Kanzi portal, MONS Athletics, KotiChef and more.",
 };

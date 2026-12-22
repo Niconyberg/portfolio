@@ -68,7 +68,7 @@ export default function Page() {
           </h1>
           <div className="hero-copy">
             <p className="tagline" data-reveal style={{ ["--i" as string]: 3 }}>
-              I turn vague problems into concrete solutions.
+              I build concrete solutions from vague problems.
             </p>
             <p className="summary" data-reveal style={{ ["--i" as string]: 4 }}>
               Half business, half technology. I design customer journeys and
