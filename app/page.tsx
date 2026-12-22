@@ -115,7 +115,7 @@ export default function Page() {
               without a pipette
             </p>
           </div>
-          <div className="col col-yellow" data-reveal style={{ ["--i" as string]: 4 }}>
+          <div className="col" data-reveal style={{ ["--i" as string]: 4 }}>
             <h3>The hidden layer</h3>
             <p>
               AI and automation that the people using it never see. The

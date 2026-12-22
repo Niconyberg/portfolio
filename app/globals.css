@@ -483,10 +483,6 @@ ol {
   border-right: 0;
 }
 
-.col-yellow {
-  background: var(--yellow);
-}
-
 .col h3 {
   font-weight: 800;
   font-size: clamp(28px, 3vw, 44px);
@@ -498,10 +494,6 @@ ol {
   font-size: 16px;
   line-height: 1.55;
   color: var(--muted);
-}
-
-.col-yellow p {
-  color: var(--ink);
 }
 
 .col .proof {
