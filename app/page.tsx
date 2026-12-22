@@ -29,8 +29,8 @@ export default function Page() {
             Nico Nyberg
           </a>
           <div className="nav-links">
+            <a href="#what">How I work</a>
             <a href="#builds">Work</a>
-            <a href="#what">What I do</a>
             <a href="#log">Log</a>
             <a href="https://github.com/Niconyberg">GitHub</a>
             {CONTACT && (

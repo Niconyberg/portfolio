@@ -18,7 +18,7 @@ export function Builds({ builds }: { builds: Build[] }) {
     <>
       <div className="builds-intro">
         <h2 id="builds-h" data-reveal style={{ ["--i" as string]: 1 }}>
-          If I can imagine it, I can build it.
+          Why you can trust me.
         </h2>
         {withImage.length > 0 && (
           <div className="shot" data-reveal style={{ ["--i" as string]: 2 }}>
