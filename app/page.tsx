@@ -68,7 +68,7 @@ export default function Page() {
           </h1>
           <div className="hero-copy">
             <p className="tagline" data-reveal style={{ ["--i" as string]: 3 }}>
-              Product development in the spirit of Kaizen.
+              I turn vague problems into complete solutions.
             </p>
             <p className="summary" data-reveal style={{ ["--i" as string]: 4 }}>
               Half business, half technology. I design customer journeys and
@@ -79,49 +79,35 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 02 — Selected builds */}
-      <section className="slide builds" id="builds" aria-labelledby="builds-h">
-        <Builds builds={shown} />
-      </section>
-
-      {/* 03 — What I do */}
+      {/* 02 — How I work */}
       <section className="slide what" id="what" aria-labelledby="what-h">
         <div className="band" aria-hidden="true" />
         <div className="what-head">
           <h2 id="what-h" data-reveal style={{ ["--i" as string]: 1 }}>
-            I turn vague problems into complete solutions.
+            Here&apos;s how it works.
           </h2>
         </div>
         <div className="what-cols">
           <div className="col" data-reveal style={{ ["--i" as string]: 2 }}>
-            <h3>The journey</h3>
+            <h3>We find the real problem</h3>
             <p>
-              How people find you, sign up, buy and get help. Mapped end to
-              end, then built, so nobody waits on an email.
-            </p>
-            <p className="proof">
-              E.g. Kanzi portal: sign-up, download, trial and licences in one
-              place
+              You bring the vague version. We dig until it&apos;s clear what
+              needs to change, and for whom.
             </p>
           </div>
           <div className="col" data-reveal style={{ ["--i" as string]: 3 }}>
-            <h3>The details</h3>
+            <h3>You get something working early</h3>
             <p>
-              The small decisions that decide whether something is easy to
-              use. On a screen or on a shelf.
-            </p>
-            <p className="proof">
-              E.g. beard oil: a bottle that fits a parcel locker and pours
-              without a pipette
+              Not a deck or a mockup. A first version you can use, so every
+              decision after it is made on the real thing.
             </p>
           </div>
           <div className="col" data-reveal style={{ ["--i" as string]: 4 }}>
-            <h3>The hidden layer</h3>
+            <h3>It gets better until it&apos;s right</h3>
             <p>
-              AI and automation that the people using it never see. The
-              experience just works, and keeps getting better.
+              Small improvements, again and again, guided by how people
+              actually use it.
             </p>
-            <p className="proof">E.g. MONS: the coach plans every day, you just train</p>
           </div>
         </div>
         {CONTACT && (
@@ -132,6 +118,12 @@ export default function Page() {
             </a>
           </div>
         )}
+      </section>
+
+
+      {/* 03 — Why you can trust me: the builds */}
+      <section className="slide builds" id="builds" aria-labelledby="builds-h">
+        <Builds builds={shown} />
       </section>
 
       {/* 04 — The log, one entry per slide */}
