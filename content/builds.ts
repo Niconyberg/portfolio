@@ -34,7 +34,7 @@ export const builds: Build[] = [
   {
     label: "Rightware",
     title: "Kanzi portal",
-    text: "Designed the whole customer journey, then built it: global and mainland-China environments, over half written through AI coding agents.",
+    text: "Incubated it and lead its development: the whole customer journey, with separate global and mainland-China environments, built with AI coding agents.",
   },
   {
     label: "Open source",
