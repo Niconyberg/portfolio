@@ -96,7 +96,7 @@ export default function Page() {
             </p>
           </div>
           <div className="col" data-reveal style={{ ["--i" as string]: 3 }}>
-            <h3>Take the first step</h3>
+            <h3>Build the first step</h3>
             <p>
               You can try the real thing instead of reading a plan.
             </p>
