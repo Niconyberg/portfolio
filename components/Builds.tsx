@@ -36,8 +36,8 @@ export function Builds({ builds }: { builds: Build[] }) {
           </div>
         )}
         <p className="lead" data-reveal style={{ ["--i" as string]: 3 }}>
-          I&apos;ve used the same three steps to build everything from beard oil
-          to a triathlon coach to a customer portal running in China.
+          I&apos;ve built these because I love the process. I just can&apos;t
+          stop building.
         </p>
       </div>
       <ol className="build-list">
