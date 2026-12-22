@@ -888,3 +888,17 @@ ol {
     padding: 6px 12px;
   }
 }
+
+/* Desktop too: dark title cards with yellow headings */
+.what-head,
+.builds-intro {
+  background: var(--ink);
+  color: var(--bg);
+}
+.what h2,
+.builds h2 {
+  color: var(--yellow);
+}
+.builds-intro .lead {
+  color: var(--bg);
+}
