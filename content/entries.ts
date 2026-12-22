@@ -90,7 +90,7 @@ export const entries: Entry[] = [
     date: "February 2026",
     stream: "side",
     title: '"Most Expensive Product" — interactive essay',
-    body: "A conceptual art project about consumer culture. Proof that not everything I build is meant to scale — some things are built to <strong>say something</strong>.",
+    body: "A conceptual art project about consumer culture. Proof that not everything I build is meant to scale — some things are built to <strong>say something</strong>. <a href=\"https://mostexpensiveproduct.com\">mostexpensiveproduct.com</a>.",
   },
   {
     year: 2025,

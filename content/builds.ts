@@ -55,6 +55,12 @@ export const builds: Build[] = [
     text: "TODO: one line on the project.",
   },
   {
+    label: "Art",
+    title: "Most Expensive Product",
+    image: "/projects/mep.jpg",
+    text: 'A conceptual art project about consumer culture: essays on what the things we buy really cost. <a href="https://mostexpensiveproduct.com">mostexpensiveproduct.com</a>',
+  },
+  {
     label: "Now",
     title: "MONS Athletics",
     image: "/projects/mons.jpg",
