@@ -89,14 +89,14 @@ export default function Page() {
         </div>
         <div className="what-cols">
           <div className="col" data-reveal style={{ ["--i" as string]: 2 }}>
-            <h3>We find the real problem</h3>
+            <h3>Figure out the problem</h3>
             <p>
               You bring the mess, and I work out what&apos;s actually in the
               way.
             </p>
           </div>
           <div className="col" data-reveal style={{ ["--i" as string]: 3 }}>
-            <h3>You get something working early</h3>
+            <h3>Take the first step</h3>
             <p>
               You can try the real thing instead of reading a plan.
             </p>
