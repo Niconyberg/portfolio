@@ -41,7 +41,7 @@ export default function Page() {
           </div>
         </nav>
         <figure className={`photo photo-then${then && !now ? " photo-wide" : ""}`} data-reveal style={{ ["--i" as string]: 0 }}>
-          <span className="tag tag-dark">2001 — First build</span>
+          <span className="tag tag-dark">2000 — First build</span>
           {then ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={then} alt="Nico as a kid, shovel in hand on a building site" />
