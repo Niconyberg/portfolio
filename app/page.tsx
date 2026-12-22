@@ -89,7 +89,7 @@ export default function Page() {
         <div className="band" aria-hidden="true" />
         <div className="what-head">
           <h2 id="what-h" data-reveal style={{ ["--i" as string]: 1 }}>
-            I shape the whole experience, then make it real.
+            I turn vague problems into complete solutions.
           </h2>
         </div>
         <div className="what-cols">
