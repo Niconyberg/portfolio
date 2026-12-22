@@ -229,10 +229,6 @@ ol {
   object-fit: cover;
 }
 
-.photo-then img {
-  filter: grayscale(1) contrast(1.05);
-}
-
 .photo-empty {
   font-size: 13px;
   color: #555;
