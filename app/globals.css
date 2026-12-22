@@ -37,13 +37,12 @@ body {
 /* Snap one slide at a time on screens big enough to show a whole slide. */
 @media (min-width: 900px) and (min-height: 620px) {
   html {
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: y proximity;
   }
   .slide {
     height: 100vh;
     height: 100svh;
     scroll-snap-align: start;
-    scroll-snap-stop: always;
     overflow: hidden;
   }
   .foot {
@@ -365,8 +364,25 @@ ol {
   background: var(--yellow);
 }
 
+.build.has-shot {
+  gap: 20px;
+}
+
+.build > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Each build with a screenshot also shows it in its own row. */
 .build-img {
-  display: none;
+  flex: none;
+  height: 100%;
+  max-height: 84px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border: var(--rule);
+  background: var(--ink);
 }
 
 .lead {

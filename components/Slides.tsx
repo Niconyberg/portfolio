@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * Marks each slide as "in" when most of it is on screen, which plays its
+ * Marks each slide as "in" once it is well onto the screen, which plays its
  * entrance (see [data-reveal] in globals.css). Also lets the arrow keys,
  * Page Up/Down and space move one slide at a time.
  */
@@ -18,7 +18,9 @@ export function Slides() {
           if (it.isIntersecting) it.target.classList.add("is-in");
         }
       },
-      { threshold: 0.35 }
+      // Fire once a slide fills a quarter of the screen, so slides taller
+      // than the screen (on phones) still play their entrance.
+      { threshold: 0, rootMargin: "0px 0px -25% 0px" }
     );
     slides.forEach((s) => io.observe(s));
 
