@@ -40,24 +40,26 @@ export default function Page() {
             )}
           </div>
         </nav>
-        <figure className="photo photo-then" data-reveal style={{ ["--i" as string]: 0 }}>
+        <figure className={`photo photo-then${then && !now ? " photo-wide" : ""}`} data-reveal style={{ ["--i" as string]: 0 }}>
           <span className="tag tag-dark">2001 — First build</span>
           {then ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={then} alt="Nico at 11, shovel in hand on a building site" />
+            <img src={then} alt="Nico as a kid, shovel in hand on a building site" />
           ) : (
             <span className="photo-empty">Kid with shovel, building site</span>
           )}
         </figure>
-        <figure className="photo photo-now" data-reveal style={{ ["--i" as string]: 1 }}>
-          <span className="tag tag-yellow">Today — still building</span>
-          {now ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={now} alt="Nico today" />
-          ) : (
-            <span className="photo-empty">Today</span>
-          )}
-        </figure>
+        {!(then && !now) && (
+          <figure className="photo photo-now" data-reveal style={{ ["--i" as string]: 1 }}>
+            <span className="tag tag-yellow">Today — still building</span>
+            {now ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={now} alt="Nico today" />
+            ) : (
+              <span className="photo-empty">Today</span>
+            )}
+          </figure>
+        )}
         <div className="hero-id">
           <h1 data-reveal style={{ ["--i" as string]: 2 }}>
             Nico

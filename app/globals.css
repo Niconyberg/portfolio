@@ -217,6 +217,10 @@ ol {
   background: #d3cec2;
 }
 
+.photo-wide {
+  grid-column: span 8;
+}
+
 .photo img {
   position: absolute;
   inset: 0;
@@ -745,6 +749,12 @@ ol {
   }
 
   .photo-now {
+    border-right: 0;
+  }
+
+  .photo-wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
     border-right: 0;
   }
 
