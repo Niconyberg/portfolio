@@ -91,22 +91,20 @@ export default function Page() {
           <div className="col" data-reveal style={{ ["--i" as string]: 2 }}>
             <h3>We find the real problem</h3>
             <p>
-              You bring the vague version. We dig until it&apos;s clear what
-              needs to change, and for whom.
+              You bring the mess, and I work out what&apos;s actually in the
+              way.
             </p>
           </div>
           <div className="col" data-reveal style={{ ["--i" as string]: 3 }}>
             <h3>You get something working early</h3>
             <p>
-              Not a deck or a mockup. A first version you can use, so every
-              decision after it is made on the real thing.
+              You can try the real thing instead of reading a plan.
             </p>
           </div>
           <div className="col" data-reveal style={{ ["--i" as string]: 4 }}>
             <h3>It gets better until it&apos;s right</h3>
             <p>
-              Small improvements, again and again, guided by how people
-              actually use it.
+              Small improvements, one after another.
             </p>
           </div>
         </div>
