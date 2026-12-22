@@ -3,6 +3,7 @@ import path from "node:path";
 import { entries } from "@/content/entries";
 import { builds } from "@/content/builds";
 import { Log } from "@/components/Log";
+import { Builds } from "@/components/Builds";
 import { Slides } from "@/components/Slides";
 
 /** Where "Work with me" goes (email or LinkedIn). Empty hides the buttons. Forwards to Nico via Cloudflare Email Routing. */
@@ -78,36 +79,7 @@ export default function Page() {
 
       {/* 02 — Selected builds */}
       <section className="slide builds" id="builds" aria-labelledby="builds-h">
-        <div className="builds-intro">
-          <h2 id="builds-h" data-reveal style={{ ["--i" as string]: 1 }}>
-            If I can imagine it, I can build it.
-          </h2>
-          <p className="lead" data-reveal style={{ ["--i" as string]: 2 }}>
-            I go deep on whatever catches my curiosity and build the experience
-            around it. AI is the multiplier: I push each new model until it
-            breaks, pull back to where I can control it, then push again.
-          </p>
-        </div>
-        <ol className="build-list">
-          {shown.map((b, i) => {
-            const last = i === shown.length - 1;
-            return (
-              <li
-                key={b.title}
-                className="build"
-                data-reveal
-                style={{
-                  ["--i" as string]: i + 1,
-                }}
-              >
-                <div>
-                  <h3 className={last ? "big" : undefined}>{b.title}</h3>
-                  <p dangerouslySetInnerHTML={{ __html: b.text }} />
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        <Builds builds={shown} />
       </section>
 
       {/* 03 — What I do */}

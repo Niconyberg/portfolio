@@ -6,6 +6,8 @@ export type Build = {
   label: string;
   title: string;
   text: string;
+  /** Screenshot in public/projects, 16:10. */
+  image?: string;
 };
 
 export const builds: Build[] = [
@@ -27,6 +29,7 @@ export const builds: Build[] = [
   {
     label: "KotiChef",
     title: "KotiChef Hub",
+    image: "/projects/kotichef.jpg",
     text: 'Cooking school built with AI. Learning paths go easy to hard: finish fish and you can cook fish for life. <a href="https://www.kotichefhub.com">kotichefhub.com</a>',
   },
   {
@@ -37,11 +40,13 @@ export const builds: Build[] = [
   {
     label: "Open source",
     title: "Selkobudjetti",
+    image: "/projects/selko.jpg",
     text: 'Finland\'s public finances in plain language, 2026. <a href="https://niconyberg.github.io/selkobudjetti">Live site</a>',
   },
   {
     label: "Client",
     title: "Parturi-Kampaamo Sibe",
+    image: "/projects/sibe.jpg",
     text: 'A hair salon\'s website, built with AI: online booking built in, and the owner handles small changes through AI-assisted support. <a href="https://www.parturikampaamosibe.fi">parturikampaamosibe.fi</a>',
   },
   {
@@ -52,6 +57,7 @@ export const builds: Build[] = [
   {
     label: "Now",
     title: "MONS Athletics",
+    image: "/projects/mons.jpg",
     text: 'Triathlon coach for iPhone and Apple Watch where the experience is the product. AI runs underneath as a hidden layer, not a chat window. Apps and much of the coaching research built through agentic workflows. <a href="https://monsathletics.com">monsathletics.com</a>',
   },
 ];

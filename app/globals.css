@@ -313,6 +313,62 @@ ol {
   text-transform: uppercase;
 }
 
+.shot {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 46vh;
+  aspect-ratio: 16 / 10;
+  align-self: flex-start;
+  width: 100%;
+  border: var(--rule);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.shot img.on {
+  opacity: 1;
+  transform: none;
+}
+
+.shot-cap {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 6px 10px;
+  background: var(--yellow);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.build.has-shot {
+  cursor: default;
+  transition: background 0.2s;
+}
+
+.build.is-active {
+  background: var(--yellow);
+}
+
+.build-img {
+  display: none;
+}
+
 .lead {
   font-size: 18px;
   line-height: 1.55;
@@ -709,6 +765,29 @@ ol {
   .log-year {
     border-right: 0;
     border-bottom: var(--rule);
+  }
+
+  .shot {
+    display: none;
+  }
+
+  .build.is-active {
+    background: none;
+  }
+
+  .build.has-shot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .build-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border: var(--rule);
   }
 
   .build {
