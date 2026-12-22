@@ -53,6 +53,7 @@ export const entries: Entry[] = [
     stream: "side",
     title: "Open-sourced Selkobudjetti",
     body: 'An open engine that makes Finland\'s public finances easy to read, built on official open data. MIT-licensed code, CC BY data. <a href="https://niconyberg.github.io/selkobudjetti">Live site</a> · <a href="https://github.com/Niconyberg/selkobudjetti">GitHub</a>.',
+    media: [{ img: "/projects/selko.jpg" }],
   },
   {
     year: 2026,
@@ -61,6 +62,7 @@ export const entries: Entry[] = [
     title: "1st Marathon rebrands to MONS",
     body: "The realization: standard marathon training templates weren't the right fit. Rebranded the app to <strong>MONS</strong>.",
     media: [
+      { img: "/projects/mons.jpg" },
       {
         link: "https://monsathletics.com/blog/i-have-been-lazy",
         label: "Read the story",
@@ -91,6 +93,7 @@ export const entries: Entry[] = [
     stream: "side",
     title: '"Most Expensive Product" — interactive essay',
     body: "A conceptual art project about consumer culture. Proof that not everything I build is meant to scale — some things are built to <strong>say something</strong>. <a href=\"https://mostexpensiveproduct.com\">mostexpensiveproduct.com</a>.",
+    media: [{ img: "/projects/mep.jpg" }],
   },
   {
     year: 2025,
@@ -98,6 +101,7 @@ export const entries: Entry[] = [
     stream: "side",
     title: "Founded Kotichef",
     body: 'A learning platform to help people become the chefs of their own homes — and live healthier, more enjoyable lives through it. Built with <strong>Claude</strong>. <a href="https://www.kotichefhub.com">kotichefhub.com</a>.',
+    media: [{ img: "/projects/kotichef.jpg" }],
   },
   {
     year: 2025,
@@ -141,6 +145,7 @@ export const entries: Entry[] = [
     note: true,
     title:
       "Designed and built a salon booking site (parturikampaamosibe.fi) as a side web-dev gig.",
+    media: [{ img: "/projects/sibe.jpg" }],
   },
   {
     year: 2020,

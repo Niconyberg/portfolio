@@ -48,6 +48,24 @@ body {
   .foot {
     scroll-snap-align: end;
   }
+  /* A year with screenshots can be taller than the screen: let it grow and
+     keep the year in view while you scroll through it. */
+  .slide.log {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: visible;
+  }
+  .log .log-year {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    height: 100svh;
+  }
+  .log .log-body {
+    overflow: visible;
+  }
 }
 
 a {
