@@ -97,6 +97,13 @@ export const entries: Entry[] = [
   },
   {
     year: 2025,
+    date: "2025",
+    stream: "work",
+    title: "Built the Kanzi customer portal",
+    body: "As Customer Journey Lead at Rightware I incubated the portal and lead its development: sign-up, trials, downloads, licences and team management, as one customer journey. It runs as two separate environments, global and mainland China. I also wrote its terms, privacy policy and China–West data transfer policy, shaped the product catalogue behind every Rightware product, and built the agent workflows that keep development fast and safe.",
+  },
+  {
+    year: 2025,
     date: "February 2025",
     stream: "side",
     title: "Founded Kotichef",
@@ -114,8 +121,8 @@ export const entries: Entry[] = [
     year: 2024,
     date: "2024",
     stream: "work",
-    title: "Promoted to Agile Manager at Rightware",
-    body: "Leading two product squads in agile software development. Line management of roughly 20 developers across Finland, Germany, Poland and the USA. Own R&D project management practices; passed ISO and ASPICE audits.",
+    title: "Got Kanzi Graphics to its first release",
+    body: "As Agile Manager at Rightware I led two squads, about 20 engineers in Finland, Germany, Poland and the USA, including the world-class graphics experts behind the Kanzi rendering engine. I brought in MoSCoW prioritisation and the rendering team shipped the first releasable version of <strong>Kanzi Graphics</strong>, the low-level OpenGL and Vulkan layer. Sprint reviews went from quiet to lively. I also built the R&amp;D project management process the company took through its ASPICE assessment, which it passed.",
   },
   {
     year: 2024,
@@ -206,7 +213,7 @@ export const entries: Entry[] = [
     stream: "work",
     note: true,
     title:
-      "Sourcing Analyst internship at Credit Suisse AG, Switzerland — vendor management framework and sourcing handbook.",
+      "Built a vendor management framework and sourcing handbook at Credit Suisse, Switzerland (sourcing internship).",
   },
   {
     year: 2001,
