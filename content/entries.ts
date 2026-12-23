@@ -100,7 +100,7 @@ export const entries: Entry[] = [
     date: "2025",
     stream: "work",
     title: "Built the Kanzi customer portal",
-    body: "As Customer Journey Lead at Rightware I started a new customer journey team and grew it, and I incubated the portal and lead its development. I designed the customer journeys, laid the portal's foundation and set up the Claude Code workflows the team builds with. It replaces the old bare-bones tools with one customer journey on a new stack: sign-up, trials, downloads, licences, and organisations you can invite your team to. It runs as two separate environments, global and mainland China. I also wrote its terms, privacy policy and China–West data transfer policy, shaped the product catalogue behind every Rightware product.",
+    body: "As Customer Journey Lead at Rightware I started a new customer journey team and grew it, and I incubated the portal and lead its development. I designed the customer journeys, laid the portal's foundation and set up the Claude Code workflows the team builds with. It replaces the old bare-bones tools with one customer journey on a new stack: sign-up, trials, downloads, licences, and organisations you can invite your team to. It runs as two separate environments, global and mainland China. I also wrote its terms, privacy policy and China–West data transfer policy, and shaped the product catalogue behind every Rightware product.",
   },
   {
     year: 2025,
