@@ -100,7 +100,7 @@ export const entries: Entry[] = [
     date: "2025",
     stream: "work",
     title: "Built the Kanzi customer portal",
-    body: "As Customer Journey Lead at Rightware I incubated the portal and lead its development: sign-up, trials, downloads, licences and team management, as one customer journey. It runs as two separate environments, global and mainland China. I also wrote its terms, privacy policy and China–West data transfer policy, shaped the product catalogue behind every Rightware product, and built the agent workflows that keep development fast and safe.",
+    body: "As Customer Journey Lead at Rightware I incubated the portal and lead its development. It replaces the old bare-bones tools with one customer journey on a new stack: sign-up, trials, downloads, licences, and organisations you can invite your team to. It runs as two separate environments, global and mainland China. I also wrote its terms, privacy policy and China–West data transfer policy, shaped the product catalogue behind every Rightware product, and built the agent workflows that keep development fast and safe.",
   },
   {
     year: 2025,
@@ -121,8 +121,8 @@ export const entries: Entry[] = [
     year: 2024,
     date: "2024",
     stream: "work",
-    title: "Got Kanzi Graphics to its first release",
-    body: "As Agile Manager at Rightware I led two squads, about 20 engineers in Finland, Germany, Poland and the USA, including the world-class graphics experts behind the Kanzi rendering engine. I brought in MoSCoW prioritisation and the rendering team shipped the first releasable version of <strong>Kanzi Graphics</strong>, the low-level OpenGL and Vulkan layer. Sprint reviews went from quiet to lively. I also built the R&amp;D project management process the company took through its ASPICE assessment, which it passed.",
+    title: "Built Rightware's project management process",
+    body: "As Agile Manager I led two squads, about 20 engineers in Finland, Germany, Poland and the USA. There was no R&amp;D project management process, so I created and owned one, plus a shared method for drawing and documenting processes, and I was responsible for our part of the <strong>ASPICE</strong> assessment, which the company passed. I also built a team culture around clear priorities: with MoSCoW, the rendering team shipped the first releasable version of Kanzi Graphics, and sprint reviews went from quiet to lively.",
   },
   {
     year: 2024,
@@ -135,8 +135,8 @@ export const entries: Entry[] = [
     year: 2023,
     date: "2023",
     stream: "work",
-    note: true,
-    title: "Promoted to Product Owner at Rightware.",
+    title: "Built the first Kanzi Hub, Kanzi Account and customer portal",
+    body: "As Product Owner at Rightware: <strong>Kanzi Hub</strong>, the desktop app for managing local projects and downloading Kanzi; <strong>Kanzi Account</strong>, its sign-in; and the first Rightware customer portal, where customers could see their licences. Bare-bones versions, but they paved the way for today's Kanzi portal.",
   },
   {
     year: 2023,
@@ -158,8 +158,8 @@ export const entries: Entry[] = [
     year: 2020,
     date: "2020",
     stream: "work",
-    note: true,
-    title: "Promoted to Software Delivery Manager at Rightware.",
+    title: "Built Rightware's software delivery processes",
+    body: "As Software Delivery Manager I set up how software is delivered to customers, including the naming convention for software packages. I was also product owner for the first internal tool for sharing one-off software packages through download links; our IT manager developed it.",
   },
   {
     year: 2020,
@@ -179,9 +179,8 @@ export const entries: Entry[] = [
     year: 2018,
     date: "2018",
     stream: "work",
-    note: true,
-    title:
-      "Joined Rightware as Software Delivery Coordinator, coordinating delivery and licensing of software packages.",
+    title: "Laid the foundation of Rightware's software delivery",
+    body: "Joined as Software Delivery Coordinator, a new role as the company grew. I built the first delivery processes and an internal knowledge base for solving customer licensing issues.",
   },
   {
     year: 2018,
@@ -195,9 +194,8 @@ export const entries: Entry[] = [
     year: 2017,
     date: "2017",
     stream: "work",
-    note: true,
-    title:
-      "Cash Management Adviser at OP Corporate Bank — point of contact for cash management services to the Finnish state and large enterprises.",
+    title: "Rebuilt cash services tracking at OP Corporate Bank",
+    body: "As Cash Management Adviser I built a way to track which clients had the new cash-handling contracts and who actually needed the service, and rebuilt the sheets that collected their deposit accounts and foreign exchange needs. Clients included the Finnish state, with about 150 offices using the service.",
   },
   {
     year: 2016,
@@ -211,9 +209,8 @@ export const entries: Entry[] = [
     year: 2014,
     date: "2014",
     stream: "work",
-    note: true,
-    title:
-      "Built a vendor management framework and sourcing handbook at Credit Suisse, Switzerland (sourcing internship).",
+    title: "Built a vendor framework and an outsourcing handbook at Credit Suisse",
+    body: "Sourcing internship in Switzerland. The framework rated IT vendors, to decide where to work more closely and where to pull back. The handbook was a matrix that scored an IT service on customer impact, strategic importance, internal capability and vendor maturity, to decide whether to keep it in-house, nearshore or outsource it.",
   },
   {
     year: 2001,
