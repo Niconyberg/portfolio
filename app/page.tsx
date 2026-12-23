@@ -18,7 +18,7 @@ function photo(name: string) {
 export default function Page() {
   const then = photo("then.jpg");
   const now = photo("now.jpg");
-  const shown = builds.filter((b) => !b.text.startsWith("TODO"));
+  const shown = builds.filter((b) => !b.text.startsWith("TODO")).reverse();
 
   return (
     <main>

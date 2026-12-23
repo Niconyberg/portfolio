@@ -42,7 +42,7 @@ export function Builds({ builds }: { builds: Build[] }) {
       </div>
       <ol className="build-list">
         {builds.map((b, i) => {
-          const last = i === builds.length - 1;
+          const last = i === 0;
           const show = () => b.image && setActive(i);
           return (
             <li

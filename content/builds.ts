@@ -1,5 +1,5 @@
 /**
- * The "Selected builds" slide. Order = small to big; the yellow bar under
+ * The "Selected builds" slide. Listed oldest first here; the page shows them newest first. the yellow bar under
  * each label grows down the list. `text` may contain inline <a> links.
  */
 export type Build = {
