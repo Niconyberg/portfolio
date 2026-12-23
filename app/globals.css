@@ -677,14 +677,19 @@ ol {
 }
 
 .m-img {
-  position: relative;
-  aspect-ratio: 16 / 9;
+  width: fit-content;
+  max-width: 100%;
   border: var(--rule);
-  max-height: 40vh;
+  background: var(--ink);
 }
 
+/* Show the whole screenshot at its own shape; never crop it. */
 .m-img img {
-  object-fit: cover;
+  display: block;
+  max-width: 100%;
+  max-height: 50vh;
+  width: auto;
+  height: auto;
 }
 
 .m-clip {

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { Media } from "@/content/entries";
 import { embedUrl } from "@/lib/embed";
 import { InlineVideo } from "@/components/InlineVideo";
@@ -17,12 +16,9 @@ export function EntryMedia({ media }: { media: Media[] }) {
           return (
             <div key={i}>
               <figure className="m-img">
-                <Image
-                  src={m.img}
-                  alt={m.cap || ""}
-                  fill
-                  sizes="(max-width: 720px) 100vw, 672px"
-                />
+                {/* Plain img so the frame takes the screenshot's own shape and nothing is cropped. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={m.img} alt={m.cap || ""} />
               </figure>
               {m.cap && <div className="m-cap">{m.cap}</div>}
             </div>
