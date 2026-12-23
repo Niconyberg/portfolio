@@ -1,64 +1,133 @@
-import Image from "next/image";
-import { PITCHES } from "@/lib/pitches.server";
+import fs from "node:fs";
+import path from "node:path";
 import { entries } from "@/content/entries";
-import { TimelineSection } from "@/components/TimelineSection";
-import { Ruler } from "@/components/Ruler";
-import { PitchBlock } from "@/components/PitchBlock";
+import { builds } from "@/content/builds";
+import { Log } from "@/components/Log";
+import { Builds } from "@/components/Builds";
+import { Slides } from "@/components/Slides";
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ to?: string }>;
-}) {
-  const { to } = await searchParams;
-  const pitch = to ? PITCHES[to] ?? null : null;
-  const years = entries.map((e) => e.year);
+/** Where "Work with me" goes (email or LinkedIn). Empty hides the buttons. Forwards to Nico via Cloudflare Email Routing. */
+const CONTACT = "mailto:hello@niconyberg.com";
+
+/** Photos are optional at build time: drop them in public/media to show them. */
+function photo(name: string) {
+  const file = path.join(process.cwd(), "public", "media", name);
+  return fs.existsSync(file) ? `/media/${name}` : null;
+}
+
+export default function Page() {
+  const then = photo("then.jpg");
+  const now = photo("now.jpg");
+  const shown = builds.filter((b) => !b.text.startsWith("TODO")).reverse();
 
   return (
-    <>
-      <div className="wrap">
-        <header>
-          <div className="kicker">
-            Työmaapäiväkirja · site diary · 2001 → today
+    <main>
+      {/* 01 — Hero: then and now */}
+      <section className="slide hero" id="top" aria-label="Nico Nyberg">
+        <nav className="nav" aria-label="Main">
+          <a className="nav-name" href="#top">
+            Nico Nyberg
+          </a>
+          <div className="nav-links">
+            <a href="#what">How I work</a>
+            <a href="#builds">Work</a>
+            <a href="#log">Log</a>
+            <a href="https://github.com/Niconyberg">GitHub</a>
+            {CONTACT && (
+              <a className="btn" href={CONTACT}>
+                Work with me
+              </a>
+            )}
           </div>
-          <h1>
+        </nav>
+        <figure className={`photo photo-then${then && !now ? " photo-wide" : ""}`} data-reveal style={{ ["--i" as string]: 0 }}>
+          <span className="tag tag-dark">2000 — First build</span>
+          {then ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={then} alt="Nico as a kid, shovel in hand on a building site" />
+          ) : (
+            <span className="photo-empty">Kid with shovel, building site</span>
+          )}
+        </figure>
+        {!(then && !now) && (
+          <figure className="photo photo-now" data-reveal style={{ ["--i" as string]: 1 }}>
+            <span className="tag tag-yellow">Today — still building</span>
+            {now ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={now} alt="Nico today" />
+            ) : (
+              <span className="photo-empty">Today</span>
+            )}
+          </figure>
+        )}
+        <div className="hero-id">
+          <h1 data-reveal style={{ ["--i" as string]: 2 }}>
             Nico
             <br />
             Nyberg
           </h1>
-          <p className="tagline">
-            I can&apos;t stop <span className="accent">building.</span>
-          </p>
-          <p className="intro">
-            It started with a shovel when I was 11 years old. Now it&apos;s
-            all types of projects: apps, renovations, websites, boat rebuilds
-            — anything where I can let my{" "}
-            <strong>creativity and need to build</strong> run free. This is a
-            timeline of it.
-          </p>
-          <figure className="hero-photo">
-            <Image
-              src="/shovel.jpg"
-              alt="Digging on a construction site, age 11"
-              fill
-              sizes="440px"
-              priority
-            />
-          </figure>
-        </header>
+          <div className="hero-copy">
+            <p className="tagline" data-reveal style={{ ["--i" as string]: 3 }}>
+              I build concrete solutions to vague problems.
+            </p>
+            <p className="summary" data-reveal style={{ ["--i" as string]: 4 }}>
+              Half business, half technology. I design customer journeys and
+              build the products and systems behind them, with AI in my hands
+              every day.
+            </p>
+          </div>
+        </div>
+      </section>
 
-        {pitch && <PitchBlock pitch={pitch} />}
-      </div>
+      {/* 02 — How I work */}
+      <section className="slide what" id="what" aria-labelledby="what-h">
+        <div className="band" aria-hidden="true" />
+        <div className="what-head">
+          <h2 id="what-h" data-reveal style={{ ["--i" as string]: 1 }}>
+            Build, learn, repeat.
+          </h2>
+        </div>
+        <div className="what-cols">
+          <div className="col" data-reveal style={{ ["--i" as string]: 2 }}>
+            <h3>Approximate the problem</h3>
+            <p>
+              You bring the mess, and I work out what&apos;s actually in the
+              way.
+            </p>
+          </div>
+          <div className="col" data-reveal style={{ ["--i" as string]: 3 }}>
+            <h3>Build a crude solution</h3>
+            <p>
+              You can try the real thing instead of reading a plan.
+            </p>
+          </div>
+          <div className="col" data-reveal style={{ ["--i" as string]: 4 }}>
+            <h3>Keep on refining</h3>
+            <p>
+              Step by step, I refine it until it&apos;s great.
+            </p>
+          </div>
+        </div>
+        {CONTACT && (
+          <div className="cta">
+            <span>Got something that needs building?</span>
+            <a className="btn" href={CONTACT}>
+              Work with me →
+            </a>
+          </div>
+        )}
+      </section>
 
-      <TimelineSection entries={entries} />
 
-      <footer>
-        START OF LOG · shovel in hand, 2001 ·{" "}
-        <span style={{ color: "var(--orange)" }}>■</span> prototype — more to
-        come
-      </footer>
+      {/* 03 — Why you can trust me: the builds */}
+      <section className="slide builds" id="builds" aria-labelledby="builds-h">
+        <Builds builds={shown} />
+      </section>
 
-      <Ruler years={years} />
-    </>
+      {/* 04 — The log, one entry per slide */}
+      <Log entries={entries} />
+
+      <Slides />
+    </main>
   );
 }

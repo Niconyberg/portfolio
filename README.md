@@ -1,7 +1,9 @@
-# Site Diary
+# niconyberg.com
 
-Nico's personal portfolio — a reverse-chronological "site diary" timeline,
-built with Next.js (App Router) and deployed on Vercel. No database, no CMS —
+Nico's personal portfolio: a "Selected work" section with project cards, then
+a reverse-chronological "site diary" timeline,
+built with Next.js (App Router) as a static site and hosted on Nico's Hetzner
+server. No database, no CMS —
 content lives in typed data files in this repo.
 
 ## Getting started
@@ -11,6 +13,12 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+## Editing the featured projects
+
+The cards at the top come from [`content/projects.ts`](content/projects.ts).
+Order in the array is the order on the page; the first card is shown full
+width. Leave out links you don't have yet rather than adding empty ones.
 
 ## Adding a timeline entry
 
@@ -27,8 +35,8 @@ version:
   title: "What happened",
   body: "Optional longer description. <strong>Bold</strong> and <a href=\"...\">links</a> allowed.",
   media: [
-    { img: "", cap: "caption" },        // "" -> placeholder box until you have a real image
-    { video: "https://youtu.be/..." },  // auto-converted to an embed
+    { img: "/photo.jpg", cap: "caption" },  // items with an empty url are hidden
+    { video: "https://youtu.be/..." },   // auto-converted to an embed
     { link: "https://...", label: "App Store" },
   ],
   metrics: [{ num: "42.2", lbl: "km" }],
@@ -39,33 +47,14 @@ Set `note: true` instead of `body`/`media`/`metrics` for a one-line entry.
 
 Images can be a remote `https://` URL or a local path under `/public`.
 
-## Adding a pitch token
+## Deploying
 
-When you send this site to a specific company, the URL can carry a token
-that renders a short "what I'd build here" note above the timeline. A bare
-URL (no token, or an unrecognized one) renders nothing extra — this is the
-default, safe state.
+`npm run build` writes the whole site as plain files to `out/`. The server
+just serves those files; there is no Node.js process running in production.
 
-1. Open [`lib/pitches.server.ts`](lib/pitches.server.ts).
-2. Add an entry to `PITCHES` keyed by a random token (not the company name —
-   tokens shouldn't be guessable):
-
-   ```ts
-   x9q2m7: { company: "Acme", heading: "What I'd build at Acme", body: "…" },
-   ```
-3. Send the link as `https://<your-domain>/?to=x9q2m7`.
-
-This file has `import "server-only"` at the top, so it can never be bundled
-into client-side JavaScript — other companies' pitches never ship in
-anyone's HTML, no matter which link they open.
-
-## Deploying to Vercel
-
-This repo is already connected to Vercel — pushing to `main` triggers a
-production deployment automatically. To deploy manually:
+One-time server setup and the deploy command are in
+[`deploy/README.md`](deploy/README.md). After that, deploying is:
 
 ```bash
-vercel --prod
+./deploy/deploy.sh
 ```
-
-No environment variables or database are required.

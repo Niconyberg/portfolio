@@ -1,0 +1,22 @@
+# Add this block to the server's Caddyfile (usually /etc/caddy/Caddyfile),
+# then run: sudo systemctl reload caddy
+# Caddy gets and renews the HTTPS certificate automatically once DNS points here.
+
+niconyberg.com {
+	root * /var/www/niconyberg.com
+	encode zstd gzip
+	try_files {path} {path}.html {path}/index.html
+	file_server
+
+	@assets path /_next/static/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}
+
+www.niconyberg.com {
+	redir https://niconyberg.com{uri} permanent
+}

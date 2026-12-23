@@ -1,29 +1,27 @@
-import type { Metadata } from "next";
-import { Anton, Archivo, IBM_Plex_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-
-const anton = Anton({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-anton",
-});
 
 const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "700", "800", "900"],
   variable: "--font-archivo",
 });
 
-const plexMono = IBM_Plex_Mono({
+const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-plex-mono",
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: "Nico — Site Diary",
+  title: "Nico Nyberg — I build concrete solutions to vague problems",
   description:
-    "It started on construction yards in Finland. Now it's software — apps, servers, databases, AI agents — shipped mostly solo. The whole log, newest first.",
+    "Nico Nyberg is a UX builder: customer journeys, products and the systems behind them, built with AI. Kanzi portal, MONS Athletics, KotiChef and more.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#F2F0EB",
 };
 
 export default function RootLayout({
@@ -32,10 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${anton.variable} ${archivo.variable} ${plexMono.variable}`}
-    >
+    <html lang="en" className={`${archivo.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );
