@@ -159,7 +159,7 @@ export const entries: Entry[] = [
     date: "2020",
     stream: "work",
     title: "Built Rightware's software delivery processes",
-    body: "As Software Delivery Manager I turned that groundwork into official processes for how software is delivered to customers, including the naming convention for software packages. I was also product owner for the first internal tool for sharing one-off software packages through download links; our IT manager developed it.",
+    body: "As Software Delivery Manager I turned that groundwork into official processes for how software is delivered to customers, including the naming convention for software packages. I was also product owner for the first internal tool for sharing one-off software packages through download links; our IT manager developed it. I also redesigned and rebuilt our Zendesk support: the help centre, all the ticket forms, and macros for the repetitive support work.",
   },
   {
     year: 2020,
