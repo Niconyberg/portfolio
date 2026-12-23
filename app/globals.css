@@ -618,10 +618,54 @@ ol {
   gap: 16px;
 }
 
+.log-meta {
+  align-items: center;
+}
+
+/* Work, personal projects and education each get their own look. */
 .stream {
+  padding: 3px 8px;
+  border: 2px solid var(--ink);
+  font-weight: 700;
+}
+
+.stream-side {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.stream-education {
+  background: transparent;
+  color: var(--ink);
+}
+
+.stream-work {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--yellow);
+}
+
+.log-entry.is-work,
+.log-many .log-entry.is-work {
   background: var(--ink);
   color: var(--bg);
-  padding: 2px 8px;
+  padding: clamp(16px, 2.6vh, 28px) clamp(16px, 2vw, 28px);
+  border-top: 0;
+  margin: 6px 0;
+}
+
+.log-entry.is-work .log-text,
+.log-entry.is-work .log-text strong {
+  color: color-mix(in srgb, var(--bg) 78%, transparent);
+}
+
+.log-entry.is-work .log-text a {
+  color: var(--bg);
+}
+
+.log-entry.is-education {
+  border-left: 6px solid var(--ink);
+  padding-left: 18px;
 }
 
 .log h3 {

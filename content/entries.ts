@@ -22,10 +22,10 @@
  */
 
 export const STREAMS = {
-  side: "Side projects",
+  side: "Personal project",
   education: "Education",
-  work: "Work history",
-  other: "Other",
+  work: "Work",
+  other: "",
 } as const;
 
 export type Stream = keyof typeof STREAMS;
@@ -58,7 +58,7 @@ export const entries: Entry[] = [
   {
     year: 2026,
     date: "May 29, 2026",
-    stream: "other",
+    stream: "side",
     title: "1st Marathon rebrands to MONS",
     body: "The realization: standard marathon training templates weren't the right fit. Rebranded the app to <strong>MONS</strong>.",
     media: [
@@ -72,7 +72,7 @@ export const entries: Entry[] = [
   {
     year: 2026,
     date: "May 16, 2026",
-    stream: "other",
+    stream: "side",
     title: "1st Marathon — Helsinki City Marathon",
     body: 'Coached by a self-built AI marathon coaching app (iPhone + Apple Watch), developed with <strong>Claude Code</strong>. <strong>Next.js · Supabase · iOS</strong>, built solo, shipped to the App Store. Sedentary to a 4:22 marathon in 8 months — the training method I tested on myself.',
     media: [
@@ -155,6 +155,20 @@ export const entries: Entry[] = [
     media: [{ img: "/projects/sibe.jpg" }],
   },
   {
+    year: 2023,
+    date: "2019–2023",
+    stream: "side",
+    title: "Learned to sail and rebuilt my boat at the same time",
+    body: "Bought a sailboat in 2018, before I had ever sailed. The very next spring the inboard engine broke, so I replaced it with an outboard and redid basically the whole electrical system around it. Over the next few seasons, between sails, I rebuilt about half of the interior. I taught myself <strong>12-volt systems, wiring and battery management</strong> along the way.",
+  },
+  {
+    year: 2022,
+    date: "2022",
+    stream: "side",
+    title: "Renovated our duplex top to bottom",
+    body: "Took down walls, redid the kitchen and the sauna, new floors and ceilings, repainted everything and redid the yard.",
+  },
+  {
     year: 2020,
     date: "2020",
     stream: "work",
@@ -208,7 +222,7 @@ export const entries: Entry[] = [
   {
     year: 2014,
     date: "2014",
-    stream: "work",
+    stream: "education",
     title: "Built a vendor framework and an outsourcing handbook at Credit Suisse",
     body: "Sourcing internship in Switzerland. The framework rated IT vendors, to decide where to work more closely and where to pull back. The handbook was a matrix that scored an IT service on customer impact, strategic importance, internal capability and vendor maturity, to decide whether to keep it in-house, nearshore or outsource it.",
   },

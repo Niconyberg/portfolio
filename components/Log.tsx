@@ -1,4 +1,4 @@
-import type { Entry } from "@/content/entries";
+import { STREAMS, type Entry } from "@/content/entries";
 import { EntryMedia } from "@/components/EntryMedia";
 
 /** The whole log: one full-screen slide per year, newest first. */
@@ -27,12 +27,19 @@ export function Log({ entries }: { entries: Entry[] }) {
             {items.map((e, i) => (
               <article
                 key={i}
-                className={`log-entry${e.note ? " log-note" : ""}`}
+                className={`log-entry is-${e.stream}${e.note ? " log-note" : ""}`}
                 data-reveal
                 style={{ ["--i" as string]: i + 1 }}
               >
-                {e.date !== String(e.year) && (
-                  <div className="log-meta">{e.date}</div>
+                {(STREAMS[e.stream] || e.date !== String(e.year)) && (
+                  <div className="log-meta">
+                    {STREAMS[e.stream] && (
+                      <span className={`stream stream-${e.stream}`}>
+                        {STREAMS[e.stream]}
+                      </span>
+                    )}
+                    {e.date !== String(e.year) && <span>{e.date}</span>}
+                  </div>
                 )}
                 <h3>{e.title}</h3>
                 {e.body && (

@@ -12,6 +12,16 @@ export type Build = {
 
 export const builds: Build[] = [
   {
+    label: "Boat",
+    title: "Sailboat rebuild",
+    text: "Bought it before I had ever sailed. The engine broke the next spring. Swapped in an outboard, redid the whole electrical system, then rebuilt half the interior. Taught myself 12-volt systems along the way.",
+  },
+  {
+    label: "Home",
+    title: "Duplex renovation",
+    text: "Walls down, new kitchen and sauna, floors, ceilings, paint and the yard.",
+  },
+  {
     label: "First",
     title: "Hackathon AI assistant",
     text: "Built right after ChatGPT launched.",
