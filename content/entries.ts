@@ -159,7 +159,7 @@ export const entries: Entry[] = [
     date: "2020",
     stream: "work",
     title: "Built Rightware's software delivery processes",
-    body: "As Software Delivery Manager I turned that groundwork into official processes for how software is delivered to customers, including the naming convention for software packages. I was also product owner for the first internal tool for sharing one-off software packages through download links; our IT manager developed it. I also redesigned and rebuilt our Zendesk support: the help centre, all the ticket forms, and macros for the repetitive support work.",
+    body: "As Software Delivery Manager I turned that groundwork into official processes for how software is delivered to customers, including the naming convention for software packages. I was also product owner for the first internal tool for sharing one-off software packages through download links; our IT manager developed it.",
   },
   {
     year: 2020,
@@ -180,7 +180,7 @@ export const entries: Entry[] = [
     date: "2018",
     stream: "work",
     title: "Wrote Rightware's handbook for customer licensing issues",
-    body: "Joined as Software Delivery Coordinator, a new role as the company grew. I wrote the first internal handbook for solving customer licensing issues: the groundwork for the official delivery processes that came next.",
+    body: "Joined as Software Delivery Coordinator, a new role as the company grew. I wrote the first internal handbook for solving customer licensing issues: the groundwork for the official delivery processes that came next. I also redesigned and rebuilt our Zendesk support: the help centre, all the ticket forms, and macros for the repetitive support work.",
   },
   {
     year: 2018,
