@@ -1,5 +1,5 @@
 /**
- * The "Selected builds" slide. Listed oldest first here; the page shows them newest first. the yellow bar under
+ * The "Selected builds" slide. Listed oldest first by when each was built (verify years); the page shows them newest first. the yellow bar under
  * each label grows down the list. `text` may contain inline <a> links.
  */
 export type Build = {
@@ -22,6 +22,11 @@ export const builds: Build[] = [
     text: "Recipes worked out with ChatGPT. A flat 100 ml bottle with a pour spout: fits a parcel locker, lasts for months, no fiddly pipette.",
   },
   {
+    label: "Client",
+    title: "Parturi-Kampaamo Sibe",
+    text: 'A hair salon\'s website, built with AI: online booking built in, and the owner handles small changes through AI-assisted support. <a href="https://www.parturikampaamosibe.fi">parturikampaamosibe.fi</a>',
+  },
+  {
     label: "Sicsty",
     title: "News summarizer",
     text: "After a writers' platform with 70 journalists: my first AI product, a Chrome extension coded with AI.",
@@ -38,16 +43,6 @@ export const builds: Build[] = [
   },
   {
     label: "Open source",
-    title: "Selkobudjetti",
-    text: 'Finland\'s public finances in plain language, 2026. <a href="https://niconyberg.github.io/selkobudjetti">Live site</a>',
-  },
-  {
-    label: "Client",
-    title: "Parturi-Kampaamo Sibe",
-    text: 'A hair salon\'s website, built with AI: online booking built in, and the owner handles small changes through AI-assisted support. <a href="https://www.parturikampaamosibe.fi">parturikampaamosibe.fi</a>',
-  },
-  {
-    label: "Open source",
     title: "Company map",
     text: "TODO: one line on the project.",
   },
@@ -60,5 +55,10 @@ export const builds: Build[] = [
     label: "Now",
     title: "MONS Athletics",
     text: 'Triathlon coach for iPhone and Apple Watch where the experience is the product. AI runs underneath as a hidden layer, not a chat window. Apps and much of the coaching research built through agentic workflows. <a href="https://monsathletics.com">monsathletics.com</a>',
+  },
+  {
+    label: "Open source",
+    title: "Selkobudjetti",
+    text: 'Finland\'s public finances in plain language, 2026. <a href="https://niconyberg.github.io/selkobudjetti">Live site</a>',
   },
 ];
